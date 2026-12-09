@@ -5,7 +5,10 @@ Shaxsiy CS2 granata (lineup) daftari. Telefon uchun moslangan bitta sahifali ilo
 ## Imkoniyatlar
 
 - Bosqichma-bosqich tanlov: xarita → taraf (T / CT) → sayt (A / B / Mid)
-- Lineup qo'shish, tahrirlash, o'chirish: nom, granata turi (Smoke, Molotov, Flash, HE), turish joyi, nishon, otish turi, izoh, video havola
+- Tez lineup qo'shish: granata turi va otish turi tugma bilan, nom bo'sh qolsa o'zi qo'yiladi; turish, nishon, video va izoh "Batafsil" ichida
+- Har bir lineupga ko'p rasm: turish, nishon va istalgancha qo'shimcha rasm, har biriga o'z izohi va video havolasi
+- Rasm izohlarini joyida tahrirlash (✏), rasmni to'liq ekranda kattalashtirib ko'rish (ikki barmoq, ikki marta bosish)
+- Bitta turish joyidan bir nechta tushish nuqtasi (“➕ Yana tushish joyi”)
 - Xaritada turish va tushish nuqtalarini qo'lda belgilash
 - Xaritani kattalashtirish (zoom): +/− tugmalari, ikki barmoq, sichqoncha g'ildiragi
 - Xaritani burish: tanlangan tarafning spawni pastda turadi
@@ -15,7 +18,8 @@ Shaxsiy CS2 granata (lineup) daftari. Telefon uchun moslangan bitta sahifali ilo
 
 ## Saqlash
 
-`index.html` claude.ai artifakti sifatida ishlaganda ma'lumotlar akkaunt bulutida saqlanadi.
+`index.html` claude.ai artifakti sifatida ishlaganda ma'lumotlar artifakt bulutida saqlanadi. Egasi tahrirlay oladi,
+havola orqali ochgan boshqa odamlar faqat ko'radi (👀 Faqat ko'rish).
 Boshqa joydan (masalan GitHub Pages) ochilsa, ma'lumotlar o'sha brauzerning o'zida
 (localStorage va IndexedDB) saqlanadi.
 

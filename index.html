@@ -40,6 +40,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .back{width:44px;height:44px;flex:none;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:22px;line-height:1}
 .crumb{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
 .crumb span{background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:20px;color:var(--ink);font-weight:600}
+body.ro [data-add],body.ro [data-pts],body.ro [data-edt],body.ro [data-delask],body.ro [data-ex],body.ro [data-exundo],body.ro .addx,body.ro label.shot,body.ro .shot .x,body.ro [data-radarx],body.ro .tools label,body.ro [data-savenote],body.ro [data-migrate],body.ro .warn,body.ro #lform{display:none!important}
 .cloud{margin-left:auto;font-size:13px;font-weight:600;white-space:nowrap;padding:4px 10px;border-radius:20px;border:1px solid var(--line);color:var(--mut)}.cloud.on{color:#2e7d4f;border-color:#2e7d4f}
 .step{font-size:13px;color:var(--mut);margin:6px 0 2px}
 .h{font-size:clamp(32px,9vw,46px);font-weight:800;text-wrap:balance;margin-bottom:16px}
@@ -110,6 +111,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .shot input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .shot .x{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:16px;z-index:2}
 .shot b{font-size:22px;color:var(--acc);line-height:1}
+.shot .x.ed{right:auto;left:4px;font-size:14px}.shot .x.ed2{right:auto;left:40px;font-size:14px}
+.shot .vlink{position:absolute;right:4px;bottom:26px;background:var(--acc);color:#1a0d04;font-weight:700;font-size:13px;padding:4px 10px;border-radius:8px;text-decoration:none;z-index:2}
+.shot .capin{width:100%;min-height:34px;padding:4px 6px;border-radius:6px;border:2px solid var(--acc);background:var(--card);color:var(--ink);font-size:14px}
+.addx{aspect-ratio:16/10;border:2px dashed var(--acc);border-radius:10px;display:flex;flex-direction:column;gap:6px;justify-content:center;padding:8px;background:var(--soft)}
+.addx .xcap{width:100%;min-height:40px;padding:6px 8px;border-radius:8px;border:2px solid var(--line);background:var(--bg);font-size:14px}
+.addx label{position:relative;overflow:hidden;justify-content:center;cursor:pointer}.addx label input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .empty{padding:22px;text-align:center;color:var(--mut);background:var(--card);border-radius:16px;border:2px dashed var(--line)}
 .confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding:10px;border-radius:10px;background:var(--soft);font-size:14px}
 @media(max-width:420px){.steps li{grid-template-columns:1fr;gap:0}.siteb h3{font-size:40px}}
@@ -126,6 +133,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:600}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.more{border:2px dashed var(--line);border-radius:12px;padding:0 12px}
+.more summary{min-height:46px;display:flex;align-items:center;font-weight:600;cursor:pointer;color:var(--mut)}
+.more[open]{padding-bottom:12px}.more .f{margin-top:10px}
+.hint{font-size:13px;color:var(--mut);margin:0}
 .plan{margin-top:20px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}
 .plan h2{font-size:24px;margin-bottom:8px}
 .plan textarea{width:100%;min-height:110px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-size:16px;resize:vertical}
@@ -133,11 +144,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .prac h2{font-size:24px;margin-bottom:6px}
 pre{overflow-x:auto;background:var(--bg);padding:10px;border-radius:8px;font-size:13px;margin:8px 0}
 .viewer{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9;padding:12px}
-.viewer.open{display:flex}.viewer img{max-width:100%;max-height:100%;border-radius:8px}
+.viewer.open{display:flex}.viewer{touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none}.viewer img{max-width:100%;max-height:100%;border-radius:8px;transform-origin:center;-webkit-user-drag:none;image-rendering:auto}
+.vbar{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:2;align-items:center}.vbar button{width:48px;height:48px;border-radius:12px;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:24px;line-height:1}.vbar span{color:#fff;font-size:14px;min-width:40px;text-align:center}
+.vhint{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font-size:13px;pointer-events:none}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:10;max-width:90vw}#toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <div id="toast" role="status"></div>
-<div class="viewer" id="viewer" role="dialog" aria-label="Rasm"><img alt=""></div>
+<div class="viewer" id="viewer" role="dialog" aria-label="Rasm"><img alt="" draggable="false"><div class="vbar"><span id="vz">1.0×</span><button data-vz="out" aria-label="Kichiklashtirish">−</button><button data-vz="in" aria-label="Kattalashtirish">+</button><button data-vx aria-label="Yopish">×</button></div><div class="vhint">Ikki barmoq yoki ikki marta bosib kattalashtiring, suring</div></div>
 
 <script>
 {
@@ -178,7 +191,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 /* ---------- holat ---------- */
 let st={map:null,side:null,site:null,type:'all',sel:null,edit:null,form:null,ask:null};
 let LU={},DONE={},NOTES={},ROTU={};
-const IMG={},RADAR={},LOC={},CLA={};let CL=null,cloudState='wait',idbh=null;
+const IMG={},RADAR={},LOC={},CLA={};let CL=null,cloudState='wait',idbh=null,RO=false;
 const VB={s:1,cx:50,cy:50};
 
 const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
@@ -190,6 +203,7 @@ const rotOf=(m,s)=>{const k=m+'-'+s;return typeof ROTU[k]==='number'?ROTU[k]:((R
 const curDeg=()=>rotOf(st.map,st.side);
 const cur=()=>Object.values(LU).filter(l=>l.map===st.map&&l.side===st.side&&l.site===st.site&&(st.type==='all'||l.t===st.type)).sort((a,b)=>(a.c||0)-(b.c||0));
 const hasXY=l=>[l.fx,l.fy,l.tx,l.ty].every(n=>typeof n==='number');
+const exOf=l=>{try{const a=JSON.parse((l&&l.ex)||'[]');return Array.isArray(a)?a.filter(p=>Array.isArray(p)&&typeof p[0]==='number'&&typeof p[1]==='number'):[]}catch(e){return[]}};
 
 /* ---------- xarita ---------- */
 function mapSvg(o){
@@ -207,8 +221,9 @@ function mapSvg(o){
   if(!mini)s+=G.A.filter(a=>a[0]&&a[3]*a[4]>60).map(a=>{const[x,y,w,h]=B(a[1],a[2],a[3],a[4]);return `<text x="${x+w/2}" y="${y+h/2}" text-anchor="middle" dominant-baseline="middle" font-size="${2.8*k}" fill="var(--lbl)" font-family="Saira" font-weight="600">${a[0]}</text>`}).join('')}
  else s+=`<rect x="0" y="0" width="100" height="100" fill="var(--sand)" opacity=".5"/>${mini?'':`<text x="50" y="50" text-anchor="middle" font-size="4" fill="var(--lbl)" font-family="Saira" font-weight="600">Xarita rasmini yuklang ↓</text>`}`;
  if(G&&!mini)s+=G.P.filter(p=>p[3]||RI).map(([n,x0,y0])=>{const[x,y]=P(x0,y0);return `<circle cx="${x}" cy="${y}" r="${.9*k}" fill="var(--ink)"/><text x="${x>80?x-1.4*k:x+1.4*k}" text-anchor="${x>80?'end':'start'}" y="${y-1.2*k}" font-size="${2.5*k}" fill="var(--ink)" stroke="var(--card)" stroke-width="${.5*k}" paint-order="stroke" font-family="Saira" font-weight="600">${n}</text>`}).join('');
- s+=items.filter(hasXY).map(l=>{const on=st.edit?st.edit.id===l.id:(!st.sel||st.sel===l.id);const[fx,fy]=P(l.fx,l.fy),[tx,ty]=P(l.tx,l.ty);const mx=(fx+tx)/2+(ty-fy)*.15,my=(fy+ty)/2-(tx-fx)*.15-4;
-  return `<g opacity="${on?1:.18}" data-id="${esc(l.id)}"><path d="M${fx} ${fy}Q${mx} ${my} ${tx} ${ty}" fill="none" stroke="var(--acc)" stroke-width="${.8*k}" stroke-dasharray="${1.6*k} ${k}" marker-end="url(#ah)"/><circle cx="${tx}" cy="${ty}" r="${(l.t==='flash'?2.4:3.2)*k}" fill="${col(l.t)}" opacity=".8"/><circle cx="${fx}" cy="${fy}" r="${1.7*k}" fill="var(--ink)" stroke="var(--card)" stroke-width="${.5*k}"/></g>`}).join('');
+ s+=items.filter(hasXY).map(l=>{const on=st.edit?st.edit.id===l.id:(!st.sel||st.sel===l.id);const[fx,fy]=P(l.fx,l.fy);
+  const arcs=[[l.tx,l.ty],...exOf(l)].map(([a,b])=>{const[tx,ty]=P(a,b);const mx=(fx+tx)/2+(ty-fy)*.15,my=(fy+ty)/2-(tx-fx)*.15-4;return `<path d="M${fx} ${fy}Q${mx} ${my} ${tx} ${ty}" fill="none" stroke="var(--acc)" stroke-width="${.8*k}" stroke-dasharray="${1.6*k} ${k}" marker-end="url(#ah)"/><circle cx="${tx}" cy="${ty}" r="${(l.t==='flash'?2.4:3.2)*k}" fill="${col(l.t)}" opacity=".8"/>`}).join('');
+  return `<g opacity="${on?1:.18}" data-id="${esc(l.id)}">${arcs}<circle cx="${fx}" cy="${fy}" r="${1.7*k}" fill="var(--ink)" stroke="var(--card)" stroke-width="${.5*k}"/></g>`}).join('');
  if(!mini&&st.edit&&st.edit.f){const[ex,ey]=P(st.edit.f[0],st.edit.f[1]);s+=`<circle cx="${ex}" cy="${ey}" r="${2.2*k}" fill="var(--acc)" stroke="#fff" stroke-width="${.6*k}"/>`}
  return s+'</svg>';
 }
@@ -223,7 +238,7 @@ function bar(){
  const c=[st.map&&MAPS.find(m=>m.id===st.map).n,st.side&&(st.side+' taraf'),st.site&&(st.site==='Mid'?'Mid':st.site+' sayt')].filter(Boolean);
  const mig=CL&&(Object.keys(LOC).some(K=>!CLA[K])||[...LOCAL_LU].some(id=>LU[id]&&!LU[id]._c));
  $('bar').innerHTML=(st.map?`<button class="back" data-back aria-label="Orqaga">‹</button>`:'')+`<div class="crumb">${c.length?c.map(x=>`<span>${esc(x)}</span>`).join(''):'<span>Mening lineuplarim</span>'}</div>`
-  +`<span class="cloud ${cloudState}">${cloudState==='on'?'☁ Bulutda':cloudState==='wait'?'☁ …':'📱 Qurilmada'}</span>`
+  +`<span class="cloud ${cloudState}">${cloudState==='on'?'☁ Bulutda':cloudState==='ro'?'👀 Faqat ko\'rish':cloudState==='wait'?'☁ …':'📱 Qurilmada'}</span>`
   +(mig?`<button class="btn pri" style="width:100%;justify-content:center" data-migrate>Qurilmadagi ma'lumotlarni bulutga ko'chirish</button>`:'');
 }
 const countOf=(m,side,site)=>Object.values(LU).filter(l=>l.map===m&&(!side||l.side===side)&&(!site||l.site===site)).length;
@@ -249,7 +264,7 @@ function screen(){
   <p class="note">Ikki barmoq bilan kattalashtiring, bitta barmoq bilan suring. “Burish” bilan o'z spawningizni pastga tushiring.</p>
   ${st.form?formHtml():`<button class="btn addb" data-add>+ Yangi lineup qo'shish</button>`}
   <div class="list" id="list">${listHtml(items)}</div>
-  <section class="plan"><h2>Jamoa taktikasi</h2><textarea id="note" placeholder="Masalan: 2 kishi outside tunneldan darvoza va oyna smoke, 1 kishi mid doors…">${esc(NOTES[nk]||'')}</textarea><div class="acts"><button class="btn" data-savenote>Saqlash</button></div></section>
+  <section class="plan"><h2>Jamoa taktikasi</h2><textarea id="note" ${RO?'readonly':''} placeholder="Masalan: 2 kishi outside tunneldan darvoza va oyna smoke, 1 kishi mid doors…">${esc(NOTES[nk]||'')}</textarea><div class="acts"><button class="btn" data-savenote>Saqlash</button></div></section>
   <section class="prac"><h2>Mashq qilish (offline server)</h2>
   <p style="margin:0;font-size:15px">Play → Practice → ${MAPS.find(m=>m.id===st.map).n} ni oching, konsolga (~) quyidagini joylang.</p>
   <pre id="cfg">sv_cheats 1; bot_kick; mp_warmup_end; mp_freezetime 0; mp_roundtime_defuse 60; mp_restartgame 1; sv_infinite_ammo 1; ammo_grenade_limit_total 5; sv_grenade_trajectory_prac_pipreview 1; sv_showimpacts 1</pre>
@@ -259,13 +274,23 @@ function screen(){
 }
 function listHtml(items){return items.length?items.map(card).join(''):`<div class="empty">Bu yerda hali lineup yo'q. “+ Yangi lineup qo'shish” tugmasini bosing.</div>`}
 function editBar(){if(!st.edit)return '';const l=LU[st.edit.id];
+ if(st.edit.extra)return `<div class="editb"><b>+</b> Yana bitta granata <u>tushadigan</u> joyni bosing <span>(${esc(l?l.name:'')} · jami ${l?1+exOf(l).length:0} ta)</span><button class="btn" data-editx>Tayyor</button></div>`;
  return `<div class="editb"><b>${st.edit.f?'2/2':'1/2'}</b> ${st.edit.f?'Granata <u>tushadigan</u> joyni bosing':'Xaritada <u>turish</u> joyini bosing'} <span>(${esc(l?l.name:'')})</span><button class="btn" data-editx>Bekor qilish</button></div>`}
 function lineupOnly(){const eb=$('editbar');if(eb)eb.innerHTML=editBar();const mb=document.querySelector('.mapbox');if(mb)mb.classList.toggle('editing',!!st.edit);redrawMap();const ls=$('list');if(ls)ls.innerHTML=listHtml(cur())}
 
 const CAP={stand:'1 · Turish joyi',aim:'2 · Nishon (crosshair)'};
-function shot(id,k){const key=id+'|'+k,v=IMG[key];
- return v?`<div class="shot has" data-view="${esc(key)}"><img src="${esc(v)}" alt="${CAP[k]}"><span class="cap">${CAP[k]}</span><button class="x" data-del="${esc(key)}" aria-label="O'chirish">×</button></div>`
- :`<label class="shot"><b>+</b>${CAP[k]}<br>rasm qo'shish<input type="file" accept="image/*" data-up="${esc(key)}"></label>`}
+const xsOf=l=>{try{const a=JSON.parse((l&&l.xs)||'[]');return Array.isArray(a)?a.filter(o=>o&&typeof o.k==='string'&&/^x\w+$/.test(o.k)):[]}catch(e){return[]}};
+const capsOf=l=>{try{const o=JSON.parse((l&&l.caps)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return{}}};
+const capOf=(l,k)=>{if(k[0]==='x'){const o=xsOf(l).find(o=>o.k===k);return (o&&o.c)||'Qo\'shimcha'}const c=capsOf(l)[k];return typeof c==='string'&&c?c:CAP[k]};
+function saveCap(key,val){
+ if(key.startsWith('u:')){const[lid,k]=key.slice(2).split('|'),l=LU[lid];st.capEdit=null;if(l){const u=String(val||'').trim();if(u&&!/^https:\/\//i.test(u)){toast('Havola https:// bilan boshlanishi kerak');return lineupOnly()}l.xs=JSON.stringify(xsOf(l).map(o=>o.k===k?{...o,u:u.slice(0,400)}:o));persistLU(l);toast(u?'Video havolasi saqlandi':'Havola olib tashlandi')}return lineupOnly()}const[lid,k]=key.split('|'),l=LU[lid];st.capEdit=null;if(!l)return lineupOnly();val=String(val||'').trim().slice(0,60);
+ if(k[0]==='x'){l.xs=JSON.stringify(xsOf(l).map(o=>o.k===k?{...o,c:val||'Qo\'shimcha'}:o))}else{const c=capsOf(l);if(val)c[k]=val;else delete c[k];l.caps=JSON.stringify(c)}
+ persistLU(l);lineupOnly();toast('Izoh saqlandi')}
+function shot(id,k,capt,url){const key=id+'|'+k,v=IMG[key],cp=esc(capt||CAP[k]),isx=k[0]==='x',u=typeof url==='string'&&/^https:\/\//.test(url)?url:'';
+ if(v&&st.capEdit==='u:'+key)return `<div class="shot has"><img src="${esc(v)}" alt="${cp}"><span class="cap"><input class="capin" type="url" inputmode="url" data-capin="u:${esc(key)}" maxlength="400" value="${esc(u)}" placeholder="https://… video havolasi" aria-label="Video havolasi"></span></div>`;
+ if(v&&st.capEdit===key)return `<div class="shot has"><img src="${esc(v)}" alt="${cp}"><span class="cap"><input class="capin" data-capin="${esc(key)}" maxlength="60" value="${cp}" aria-label="Rasm izohi"></span></div>`;
+ return v?`<div class="shot has" data-view="${esc(key)}"><img src="${esc(v)}" alt="${cp}"><span class="cap">${cp}</span>${u?`<a class="vlink" href="${esc(u)}" target="_blank" rel="noopener">▶ Video</a>`:''}${isx?`<button class="x ed2" data-capedit="u:${esc(key)}" aria-label="Video havolasi">🔗</button>`:''}<button class="x ed" data-capedit="${esc(key)}" aria-label="Izohni o'zgartirish">✏</button><button class="x" data-del="${esc(key)}" aria-label="O'chirish">×</button></div>`
+ :`<label class="shot"><b>+</b>${cp}<br>rasm qo'shish<input type="file" accept="image/*" data-up="${esc(key)}"></label>`}
 function card(l){const id=esc(l.id),url=typeof l.url==='string'&&/^https:\/\//.test(l.url)?l.url:'';
  return `<article class="card ${st.sel===l.id?'on':''}" data-card="${id}">
   <h3><span class="tag ${esc(l.t)}">${TN[l.t]||'?'}</span>${esc(l.name)}</h3>
@@ -273,22 +298,28 @@ function card(l){const id=esc(l.id),url=typeof l.url==='string'&&/^https:\/\//.t
   ${hasXY(l)?'':'<div class="warn">Xaritada nuqta qo\'yilmagan — “📍 Nuqtalar” ni bosing</div>'}
   ${l.stand||l.aim||l.thr?`<ul class="steps">${l.stand?`<li><b>1 · Turish</b><span>${esc(l.stand)}</span></li>`:''}${l.aim?`<li><b>2 · Nishon</b><span>${esc(l.aim)}</span></li>`:''}${l.thr?`<li><b>3 · Otish</b><span>${esc(l.thr)}</span></li>`:''}</ul>`:''}
   ${l.why?`<p class="why">${esc(l.why)}</p>`:''}
-  <div class="shots">${['stand','aim'].map(k=>shot(l.id,k)).join('')}</div>
-  <div class="acts">${url?`<a class="btn yt" href="${esc(url)}" target="_blank" rel="noopener">▶ Video</a>`:''}<button class="btn" data-pts="${id}">📍 Nuqtalar</button><button class="btn" data-edt="${id}">✏ Tahrirlash</button><button class="btn ${DONE[l.id]?'done':''}" data-done="${id}">${DONE[l.id]?"✓ O'rgandim":"O'rgandim"}</button><button class="btn red" data-delask="${id}" aria-label="O'chirish">🗑</button></div>
+  <div class="shots">${['stand','aim'].map(k=>shot(l.id,k,capOf(l,k))).join('')}${xsOf(l).map(o=>shot(l.id,o.k,o.c||'Qo\'shimcha',o.u)).join('')}<div class="addx"><input class="xcap" data-xcap="${id}" maxlength="60" placeholder="Izoh: masalan Window nishoni" aria-label="Rasm izohi"><input class="xcap" type="url" inputmode="url" data-xurl="${id}" maxlength="400" placeholder="Video havolasi (ixtiyoriy)" aria-label="Video havolasi"><label class="btn">+ Yana rasm<input type="file" accept="image/*" data-upx="${id}"></label></div></div>
+  <div class="acts">${url?`<a class="btn yt" href="${esc(url)}" target="_blank" rel="noopener">▶ Video</a>`:''}<button class="btn" data-pts="${id}">📍 Nuqtalar</button>${hasXY(l)?`<button class="btn" data-ex="${id}">➕ Yana tushish joyi</button>`:''}${exOf(l).length?`<button class="btn" data-exundo="${id}">↶ Oxirgi qo'shimcha nuqtani o'chirish</button>`:''}<button class="btn" data-edt="${id}">✏ Tahrirlash</button><button class="btn ${DONE[l.id]?'done':''}" data-done="${id}">${DONE[l.id]?"✓ O'rgandim":"O'rgandim"}</button><button class="btn red" data-delask="${id}" aria-label="O'chirish">🗑</button></div>
   ${st.ask===l.id?`<div class="confirm">Bu lineup va uning rasmlari o'chirilsinmi?<button class="btn red" data-delyes="${id}">Ha, o'chirish</button><button class="btn" data-delno>Yo'q</button></div>`:''}
  </article>`}
 
-function formHtml(){const f=st.form;
+const THRS={'Oddiy throw':'Oddiy','Jump-throw':'Jump','Yurib throw':'Yurib','Yugurib jump-throw':'Yugurib + jump','Cho\'kkalab throw':'Cho\'kkalab','Sakrab yurib throw':'Yurib + jump'};
+const autoName=t=>`${st.site==='Mid'?'Mid':st.site} ${TN[t]||'Smoke'} ${Object.values(LU).filter(l=>l.map===st.map&&l.side===st.side&&l.site===st.site&&l.t===t).length+1}`;
+function formHtml(){const f=st.form,t=f.t||'smoke',thr=f.thr||'Oddiy throw';
+ const opts=['Oddiy throw','Jump-throw','Yurib throw','Yugurib jump-throw','Cho\'kkalab throw'];if(thr&&!opts.includes(thr))opts.push(thr);
+ const more=!!(f.from||f.stand||f.aim||f.why||f.url);
  return `<form class="form" id="lform"><h2>${f.id?'Lineupni tahrirlash':'Yangi lineup'}</h2>
-  <div class="f"><label for="f-name">Nomi *</label><input id="f-name" required maxlength="80" value="${esc(f.name||'')}" placeholder="Masalan: B darvoza smoke"></div>
-  <div class="f"><label>Granata turi</label><div class="seg">${TYPES.map(t=>`<button type="button" data-ft="${t.id}" aria-pressed="${(f.t||'smoke')===t.id}">${t.n}</button>`).join('')}</div></div>
-  <div class="f"><label for="f-from">Qayerdan <small>(qisqa)</small></label><input id="f-from" maxlength="80" value="${esc(f.from||'')}" placeholder="Outside tunnel burchagi"></div>
-  <div class="f"><label for="f-stand">1 · Turish joyi</label><textarea id="f-stand" maxlength="500" placeholder="Qayerda va qanday turish kerak">${esc(f.stand||'')}</textarea></div>
-  <div class="f"><label for="f-aim">2 · Nishon</label><textarea id="f-aim" maxlength="500" placeholder="Crosshairni qayerga qo'yish kerak">${esc(f.aim||'')}</textarea></div>
-  <div class="f"><label for="f-thr">3 · Otish turi</label><input id="f-thr" list="thrl" maxlength="60" value="${esc(f.thr||'')}" placeholder="Jump-throw"><datalist id="thrl">${THR.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div>
-  <div class="f"><label for="f-why">Izoh <small>(nima uchun kerak, eslatma)</small></label><textarea id="f-why" maxlength="800">${esc(f.why||'')}</textarea></div>
-  <div class="f"><label for="f-url">Video havolasi <small>(https://… ixtiyoriy)</small></label><input id="f-url" type="url" inputmode="url" maxlength="400" value="${esc(f.url||'')}" placeholder="https://youtu.be/…"></div>
-  <div class="acts"><button class="btn pri" type="submit">${f.id?'Saqlash':'Saqlash va nuqtalarni qo\'yish'}</button><button class="btn" type="button" data-fcancel>Bekor qilish</button></div>
+  <div class="f"><label>Granata</label><div class="seg">${TYPES.map(x=>`<button type="button" data-ft="${x.id}" aria-pressed="${t===x.id}">${x.n}</button>`).join('')}</div></div>
+  <div class="f"><label>Qanday otiladi</label><div class="seg">${opts.map(o=>`<button type="button" data-fthr="${esc(o)}" aria-pressed="${thr===o}">${esc(THRS[o]||o)}</button>`).join('')}</div></div>
+  <div class="f"><label for="f-name">Nomi <small>(bo'sh qolsa o'zi qo'yiladi)</small></label><input id="f-name" maxlength="80" value="${esc(f.name||'')}" placeholder="${esc(f.id?'':autoName(t))}"></div>
+  <details class="more" ${more?'open':''}><summary>+ Batafsil (ixtiyoriy): turish, nishon, video</summary>
+   <div class="f"><label for="f-stand">Turish joyi</label><input id="f-stand" maxlength="500" value="${esc(f.stand||'')}" placeholder="Masalan: Outside tunnel burchagi"></div>
+   <div class="f"><label for="f-aim">Nishon (crosshair)</label><input id="f-aim" maxlength="500" value="${esc(f.aim||'')}" placeholder="Masalan: antenna uchiga"></div>
+   <div class="f"><label for="f-url">Video havolasi</label><input id="f-url" type="url" inputmode="url" maxlength="400" value="${esc(f.url||'')}" placeholder="https://youtu.be/…"></div>
+   <div class="f"><label for="f-why">Izoh</label><textarea id="f-why" maxlength="800">${esc(f.why||'')}</textarea></div>
+  </details>
+  <p class="hint">${f.id?'':'Saqlagach xaritada 2 marta bosasiz: turish joyi va tushish joyi. Rasmlarni kartochkada qo\'shasiz.'}</p>
+  <div class="acts"><button class="btn pri" type="submit">${f.id?'Saqlash':'Saqlash → xaritaga'}</button><button class="btn" type="button" data-fcancel>Bekor qilish</button></div>
  </form>`}
 
 /* ---------- saqlash: bulut (assets + db) yoki qurilma ---------- */
@@ -299,24 +330,27 @@ const setVal=(K,v)=>{const T=K.startsWith('radar|')?RADAR:IMG,k=K.startsWith('ra
 function toBlob(d){const[h,b64]=d.split(','),mime=h.slice(5,h.indexOf(';')),bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:mime})}
 function refresh(){if(st.form){bar();return}if(st.site)lineupOnly();else screen()}
 async function loadLocal(){await dbp;const keys=(await idb('keys'))||[];for(const K of keys){const v=await idb('get',K);if(v){LOC[K]=v;if(!CLA[K])setVal(K,v)}}}
-const cleanLU=v=>{const o={};for(const k of['id','map','side','site','t','name','from','stand','aim','thr','why','url'])if(typeof v[k]==='string')o[k]=v[k].slice(0,900);for(const k of['fx','fy','tx','ty','c'])if(typeof v[k]==='number'&&isFinite(v[k]))o[k]=v[k];return o};
+const cleanLU=v=>{const o={};for(const k of['id','map','side','site','t','name','from','stand','aim','thr','why','url','xs','caps','ex'])if(typeof v[k]==='string')o[k]=v[k].slice(0,900);for(const k of['fx','fy','tx','ty','c'])if(typeof v[k]==='number'&&isFinite(v[k]))o[k]=v[k];return o};
 async function initCloud(){
  const t=setTimeout(()=>{if(cloudState==='wait'){cloudState='off';bar()}},10000);
  try{const[d,u,as]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('assets')]);
-  if(!d||!u||!as)throw 0;const id=await u.id();if(!id)throw 0;
-  const colr=d.collection('data/users/'+id);const snap=await colr.get();
-  for(const doc of snap.docs){const v=doc.data()||{};
+  if(!d||!u)throw 0;const id=await u.id();if(!id)throw 0;
+  const colr=d.collection('shared');let snap=await colr.get();
+  const md=snap.docs.find(x=>x.id==='meta'),meta=md?(md.data()||{}):{};
+  RO=!(meta.owner&&meta.owner===id);
+  if(!RO&&!meta.migrated&&!(snap.metadata&&snap.metadata.fromCache)){const ps=await d.collection('data/users/'+id).get();for(const x of ps.docs){if(!snap.docs.some(y=>y.id===x.id))await colr.doc(x.id).set({...(x.data()||{})})}await colr.doc('meta').set({owner:id,migrated:true});snap=await colr.get()}
+  for(const doc of snap.docs){if(doc.id==='meta')continue;const v=doc.data()||{};
    if(doc.id.startsWith('lu_')&&typeof v.id==='string'&&typeof v.name==='string'){const o=cleanLU(v);o._c=1;LU[o.id]=o}
-   else if(doc.id==='done'&&Array.isArray(v.ids)){for(const k of v.ids)if(typeof k==='string')DONE[k]=true}
+   else if(doc.id==='done'&&!RO&&Array.isArray(v.ids)){for(const k of v.ids)if(typeof k==='string')DONE[k]=true}
    else if(doc.id==='notes'&&v.v&&typeof v.v==='object'){for(const k in v.v)if(typeof v.v[k]==='string'&&!NOTES[k])NOTES[k]=v.v[k]}
    else if(doc.id==='rot'&&v.v&&typeof v.v==='object'){for(const k in v.v)if(typeof v.v[k]==='number')ROTU[k]=v.v[k]}
    else if(typeof v.k==='string'&&typeof v.a==='string'&&/^[\w-]+$/.test(v.a)){CLA[v.k]=v.a;setVal(v.k,'/_blob/'+v.a)}}
-  CL={col:colr,as};cloudState='on';
+  if(!RO&&as){CL={col:colr,as};cloudState='on'}else cloudState=RO?'ro':'off';document.body.classList.toggle('ro',RO);
  }catch(e){cloudState='off'}
  clearTimeout(t);if(st.form)bar();else screen();
 }
 function persistLU(l){lsSet('cs2my_lu',LU);if(CL){const o=cleanLU(l);CL.col.doc('lu_'+l.id).set(o).then(()=>{if(LU[l.id])LU[l.id]._c=1;lsSet('cs2my_lu',LU)}).catch(()=>toast("Bulutga saqlab bo'lmadi — qurilmada saqlandi"))}}
-function removeLU(id){delete LU[id];lsSet('cs2my_lu',LU);if(CL)CL.col.doc('lu_'+id).delete().catch(()=>{});for(const k of['stand','aim'])delImg(id+'|'+k);delete DONE[id];saveDone()}
+function removeLU(id){const ks=['stand','aim',...xsOf(LU[id]).map(o=>o.k)];delete LU[id];lsSet('cs2my_lu',LU);if(CL)CL.col.doc('lu_'+id).delete().catch(()=>{});for(const k of ks)delImg(id+'|'+k);delete DONE[id];saveDone()}
 function saveDone(){lsSet('cs2my_done',DONE);if(CL)CL.col.doc('done').set({ids:Object.keys(DONE).filter(k=>DONE[k])}).catch(()=>{})}
 function saveNotes(){lsSet('cs2my_notes',NOTES);if(CL)CL.col.doc('notes').set({v:NOTES}).catch(()=>{})}
 function saveRot(){lsSet('cs2my_rot',ROTU);if(CL)CL.col.doc('rot').set({v:ROTU}).catch(()=>{})}
@@ -337,16 +371,19 @@ function shrink(file,type,max){return new Promise((res,rej)=>{const u=URL.create
 /* ---------- hodisalar ---------- */
 document.addEventListener('change',async e=>{
  const ds=e.target.dataset||{},f=e.target.files&&e.target.files[0];if(!f)return;
- const K='radar' in ds?'radar|'+st.map:ds.up;if(!K)return;const rad=K.startsWith('radar|');
+ let K,X=null;if('radar' in ds)K='radar|'+st.map;else if(ds.upx){const id=ds.upx,k='x'+uid().replace(/\W/g,''),ce=document.querySelector(`[data-xcap="${CSS.escape(id)}"]`);X={id,k,c:((ce&&ce.value)||'').trim().slice(0,60)||'Qo\'shimcha'};const ue=document.querySelector(`[data-xurl="${CSS.escape(id)}"]`),uv=((ue&&ue.value)||'').trim();if(/^https:\/\//i.test(uv))X.u=uv.slice(0,400);K=id+'|'+k}else K=ds.up;
+ if(!K)return;const rad=K.startsWith('radar|');
  toast(CL?'Bulutga yuklanmoqda…':'Saqlanmoqda…');
- try{const d=await shrink(f,rad?'image/png':'image/jpeg',rad?1400:1280);const okc=await putImg(K,d);toast(okc?'Bulutda saqlandi':'Qurilmada saqlandi');rad?screen():refresh()}catch(err){toast("Rasmni o'qib bo'lmadi")}
+ try{const d=await shrink(f,rad?'image/png':'image/jpeg',rad?1400:2200);const okc=await putImg(K,d);
+  if(X&&LU[X.id]){const a=xsOf(LU[X.id]);a.push(X.u?{k:X.k,c:X.c,u:X.u}:{k:X.k,c:X.c});LU[X.id].xs=JSON.stringify(a);persistLU(LU[X.id])}toast(okc?'Bulutda saqlandi':'Qurilmada saqlandi');rad?screen():refresh()}catch(err){toast("Rasmni o'qib bo'lmadi")}
 });
 document.addEventListener('submit',e=>{
  if(e.target.id!=='lform')return;e.preventDefault();
- const g=id=>$(id).value.trim(),name=g('f-name');if(!name){$('f-name').focus();return}
+ const g=id=>{const el=$(id);return el?el.value.trim():''},f=st.form,t=f.t||'smoke';
+ const name=g('f-name')||(f.id&&f.name)||autoName(t);
  let url=g('f-url');if(url&&!/^https:\/\//i.test(url))url='';
- const f=st.form,isNew=!f.id,id=f.id||uid(),old=LU[id]||{};
- const l={...old,id,map:st.map,side:st.side,site:st.site,t:f.t||'smoke',name,from:g('f-from'),stand:g('f-stand'),aim:g('f-aim'),thr:g('f-thr'),why:g('f-why'),url,c:old.c||Date.now()};
+ const isNew=!f.id,id=f.id||uid(),old=LU[id]||{};
+ const l={...old,id,map:st.map,side:st.side,site:st.site,t,name,from:old.from||'',stand:g('f-stand'),aim:g('f-aim'),thr:f.thr||'Oddiy throw',why:g('f-why'),url,c:old.c||Date.now()};
  LU[id]=l;persistLU(l);st.form=null;st.sel=id;
  if(isNew){st.edit={id,f:null}}
  screen();if(isNew)document.querySelector('.mapbox')?.scrollIntoView({behavior:'smooth',block:'center'});else document.querySelector(`[data-card="${CSS.escape(id)}"]`)?.scrollIntoView({behavior:'smooth',block:'center'});
@@ -363,12 +400,15 @@ document.addEventListener('click',e=>{
  if(x=c('[data-type]')){st.type=x.dataset.type;st.sel=null;lsSet('cs2my_type',st.type);document.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===st.type));return lineupOnly()}
  if(x=c('[data-z]')){const z=x.dataset.z;if(z==='reset'){VB.s=1;VB.cx=50;VB.cy=50;redrawMap()}else zoomTo(VB.s*(z==='in'?1.5:1/1.5));return}
  if(c('[data-rot]')){const k=st.map+'-'+st.side;ROTU[k]=(curDeg()+90)%360;saveRot();VB.s=1;VB.cx=50;VB.cy=50;return screen()}
- if(c('[data-add]')){st.form={t:'smoke'};st.edit=null;screen();setTimeout(()=>$('f-name')?.focus(),50);return}
+ if(c('[data-add]')){st.form={t:st.type!=='all'?st.type:'smoke',thr:'Oddiy throw'};st.edit=null;screen();$('lform')?.scrollIntoView({behavior:'smooth',block:'center'});return}
  if(x=c('[data-edt]')){st.form={...LU[x.dataset.edt]};st.edit=null;screen();$('lform')?.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(c('[data-fcancel]')){st.form=null;return screen()}
- if(x=c('[data-ft]')){st.form.t=x.dataset.ft;document.querySelectorAll('[data-ft]').forEach(b=>b.setAttribute('aria-pressed',b===x));return}
+ if(x=c('[data-ft]')){st.form.t=x.dataset.ft;document.querySelectorAll('[data-ft]').forEach(b=>b.setAttribute('aria-pressed',b===x));const n=$('f-name');if(n&&!st.form.id)n.placeholder=autoName(st.form.t);return}
+ if(x=c('[data-fthr]')){st.form.thr=x.dataset.fthr;document.querySelectorAll('[data-fthr]').forEach(b=>b.setAttribute('aria-pressed',b===x));return}
  if(x=c('[data-pts]')){st.edit={id:x.dataset.pts,f:null};st.sel=x.dataset.pts;lineupOnly();document.querySelector('.mapbox')?.scrollIntoView({behavior:'smooth',block:'center'});return}
  if(c('[data-editx]')){st.edit=null;return lineupOnly()}
+ if(x=c('[data-ex]')){const l=LU[x.dataset.ex];if(!l)return;st.edit={id:l.id,f:[l.fx,l.fy],extra:true};st.sel=l.id;lineupOnly();document.querySelector('.mapbox')?.scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(x=c('[data-exundo]')){const l=LU[x.dataset.exundo];if(!l)return;const a=exOf(l);a.pop();l.ex=JSON.stringify(a);persistLU(l);toast('O\'chirildi');return lineupOnly()}
  if(x=c('[data-delask]')){st.ask=x.dataset.delask;return lineupOnly()}
  if(c('[data-delno]')){st.ask=null;return lineupOnly()}
  if(x=c('[data-delyes]')){removeLU(x.dataset.delyes);st.ask=null;toast("O'chirildi");return lineupOnly()}
@@ -376,11 +416,16 @@ document.addEventListener('click',e=>{
  if(c('[data-copy]')){navigator.clipboard.writeText($('cfg').textContent).then(()=>$('copied').textContent='Nusxa olindi',()=>$('copied').textContent="Matnni qo'lda belgilab oling");return}
  if(c('[data-migrate]')){migrate();return}
  if(c('[data-install]')&&instEvt){const ev=instEvt;instEvt=null;ev.prompt();ev.userChoice.finally(()=>screen());return}
- if(x=c('[data-del]')){delImg(x.dataset.del).then(lineupOnly);return}
- if(x=c('[data-view]')){$('viewer').querySelector('img').src=IMG[x.dataset.view];$('viewer').classList.add('open');return}
- if(c('#viewer')){$('viewer').classList.remove('open');return}
+ if(c('.vlink'))return;
+ if(x=c('[data-capedit]')){st.capEdit=x.dataset.capedit;lineupOnly();const i=document.querySelector('[data-capin]');if(i){i.focus();i.select()}return}
+ if(c('[data-capin]'))return;
+ if(x=c('[data-del]')){const key=x.dataset.del,[lid,kk]=key.split('|');if(kk&&kk[0]==='x'&&LU[lid]){LU[lid].xs=JSON.stringify(xsOf(LU[lid]).filter(o=>o.k!==kk));persistLU(LU[lid])}delImg(key).then(lineupOnly);return}
+ if(x=c('[data-view]')){$('viewer').querySelector('img').src=IMG[x.dataset.view];ZV.s=1;vApply();$('viewer').classList.add('open');return}
+ if(c('[data-vx]')){vClose();return}
+ if(x=c('[data-vz]')){vZoom(ZV.s*(x.dataset.vz==='in'?1.6:1/1.6),0,0);return}
+ if(c('#viewer'))return;
  if(c('[data-radarx]')){delImg('radar|'+st.map).then(screen);return}
- if(c('label')||c('a')||c('form'))return;
+ if(c('label')||c('a')||c('form')||c('.addx'))return;
  if(x=c('[data-done]')){DONE[x.dataset.done]=!DONE[x.dataset.done];saveDone();return lineupOnly()}
  if(x=c('[data-card]')){const id=x.dataset.card;st.sel=st.sel===id?null:id;lineupOnly();document.querySelector('.mapbox')?.scrollIntoView({behavior:'smooth',block:'start'})}
 });
@@ -416,11 +461,35 @@ document.addEventListener('wheel',e=>{const w=e.target.closest('#mapwrap');if(!w
 function mapTap(e,t){const sv=document.querySelector('#mapwrap svg');if(!sv)return;
  if(st.edit){const p=svgPt(sv,e.clientX,e.clientY);if(!p)return;
   const q=unrot(Math.max(0,Math.min(100,p.x)),Math.max(0,Math.min(100,p.y))).map(n=>Math.round(n*10)/10);
+  if(st.edit.extra){const l=LU[st.edit.id];if(l){const a=exOf(l);a.push(q);l.ex=JSON.stringify(a);persistLU(l)}toast('Qo\'shildi. Yana bosing yoki “Tayyor”');return lineupOnly()}
   if(!st.edit.f){st.edit.f=q;return lineupOnly()}
   const l=LU[st.edit.id];if(l){l.fx=st.edit.f[0];l.fy=st.edit.f[1];l.tx=q[0];l.ty=q[1];persistLU(l)}
   st.sel=st.edit.id;st.edit=null;lineupOnly();toast('Nuqtalar saqlandi');return}
  const g=t&&t.closest&&t.closest('g[data-id]');if(g){const id=g.dataset.id;st.sel=st.sel===id?null:id;lineupOnly();if(st.sel)document.querySelector(`[data-card="${CSS.escape(id)}"]`)?.scrollIntoView({behavior:'smooth',block:'center'})}
 }
+
+/* rasm ko'rgich: zoom va surish */
+const ZV={s:1,x:0,y:0},VPT=new Map();let vg=null,lastTap=0;
+function vApply(){const im=$('viewer').querySelector('img');if(ZV.s<=1.001){ZV.s=1;ZV.x=0;ZV.y=0}im.style.transform=`translate(${ZV.x}px,${ZV.y}px) scale(${ZV.s})`;$('vz').textContent=ZV.s.toFixed(1)+'×'}
+function vZoom(ns,px,py){ns=Math.min(8,Math.max(1,ns));const r=ns/ZV.s;ZV.x=px-(px-ZV.x)*r;ZV.y=py-(py-ZV.y)*r;ZV.s=ns;vApply()}
+function vClose(){$('viewer').classList.remove('open');ZV.s=1;vApply()}
+const vRel=(x,y)=>{const r=$('viewer').getBoundingClientRect();return[x-r.left-r.width/2,y-r.top-r.height/2]};
+const V=$('viewer');
+V.addEventListener('pointerdown',e=>{if(e.target.closest('.vbar'))return;VPT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{V.setPointerCapture(e.pointerId)}catch(_){}
+ if(VPT.size===1)vg={type:'tap',sx:e.clientX,sy:e.clientY,x:ZV.x,y:ZV.y,onImg:e.target.tagName==='IMG'};
+ else if(VPT.size===2){const[a,b]=[...VPT.values()];vg={type:'pinch',d:Math.hypot(a.x-b.x,a.y-b.y)}}});
+V.addEventListener('pointermove',e=>{if(!VPT.has(e.pointerId)||!vg)return;VPT.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(vg.type==='pinch'&&VPT.size===2){const[a,b]=[...VPT.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(vg.d>0){const[px,py]=vRel((a.x+b.x)/2,(a.y+b.y)/2);vZoom(ZV.s*d/vg.d,px,py)}vg.d=d;return}
+ if(VPT.size===1&&vg.type!=='pinch'){const dx=e.clientX-vg.sx,dy=e.clientY-vg.sy;if(vg.type==='tap'&&Math.hypot(dx,dy)>8&&ZV.s>1)vg.type='pan';if(vg.type==='pan'){ZV.x=vg.x+dx;ZV.y=vg.y+dy;vApply()}}});
+const vEnd=e=>{if(!VPT.has(e.pointerId))return;VPT.delete(e.pointerId);if(!vg)return;
+ if(vg.type==='tap'&&e.type==='pointerup'&&VPT.size===0){const now=Date.now(),[px,py]=vRel(e.clientX,e.clientY);
+  if(now-lastTap<320){lastTap=0;ZV.s>1?(ZV.s=1,vApply()):vZoom(2.5,px,py)}else{lastTap=now;if(!vg.onImg&&ZV.s===1)setTimeout(()=>{if(lastTap===now)vClose()},330)}}
+ if(VPT.size===0)vg=null;else if(vg.type==='pinch')vg={type:'pinched'}};
+V.addEventListener('pointerup',vEnd);V.addEventListener('pointercancel',vEnd);
+V.addEventListener('wheel',e=>{e.preventDefault();const[px,py]=vRel(e.clientX,e.clientY);vZoom(ZV.s*(e.deltaY<0?1.25:1/1.25),px,py)},{passive:false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&V.classList.contains('open'))vClose();
+ const ci=e.target.closest&&e.target.closest('[data-capin]');if(ci){if(e.key==='Enter'){e.preventDefault();ci.blur()}else if(e.key==='Escape'){ci.dataset.cancel='1';st.capEdit=null;lineupOnly()}}});
+document.addEventListener('focusout',e=>{const ci=e.target.closest&&e.target.closest('[data-capin]');if(ci&&!ci.dataset.cancel&&st.capEdit===ci.dataset.capin)saveCap(ci.dataset.capin,ci.value)});
 
 /* PWA: GitHub Pages kabi oddiy saytda o'rnatish va offline ishlash (claude.ai ichida o'chiq) */
 let instEvt=null;
