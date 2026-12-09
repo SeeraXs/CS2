@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mening CS2 Lineuplarim</title>
+<meta name="claude:search" content="CS2 uchun o'z lineup daftaringiz: xaritani, tarafni (T yoki CT) va saytni tanlab, smoke, molotov va flash lineuplarini o'zingiz qo'shasiz, xaritada turish va tushish nuqtalarini belgilaysiz, skrinshot va video havola biriktirasiz. Xaritani kattalashtirish (zoom), burish va o'z radar rasmini qo'yish mumkin. Lineup daftari, nade notebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: taktik, qisqa, o'yin o'rtasida tez o'qiladigan
+   IDEA: o'yinchining shaxsiy taktik daftari — bo'sh sahifalar, o'zi to'ldiradi
+   PICTURE: zoom qilinadigan xarita, otish joyidan tushish joyigacha yoy
+   COLOUR+TYPE: qum #d9b77a, tun #15120e, signal to'q sariq; Saira Condensed
+   LAYOUT: bitta ekran = bitta tanlov; yuqorida orqaga tugmasi va yo'l */
+:root{color-scheme:light dark;--bg:light-dark(#efe4cf,#15120e);--card:light-dark(#fffaf0,#211c16);--ink:light-dark(#1d1810,#f1e7d4);--mut:light-dark(#6c5f4a,#a8997f);--sand:light-dark(#e3cb98,#6f5a38);--wall:light-dark(#b89b68,#2c251c);--acc:#ff6b1a;--smk:light-dark(#5d6670,#b9c2cc);--mol:#e0431f;--fl:light-dark(#b38a00,#ffd23f);--he:#3c8d4f;--line:light-dark(#d8c7a6,#3a3127);--hi:light-dark(#f6e2b4,#9a7c4b);--lbl:light-dark(#5a4a30,#e8d8b8);--soft:light-dark(#f3e8d2,#2a241c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed",sans-serif;margin:0;line-height:1.05}
+.wrap{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 60px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.bar{display:flex;align-items:center;gap:10px;min-height:48px;margin-bottom:8px;flex-wrap:wrap}
+.back{width:44px;height:44px;flex:none;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:22px;line-height:1}
+.crumb{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.crumb span{background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:20px;color:var(--ink);font-weight:600}
+.cloud{margin-left:auto;font-size:13px;font-weight:600;white-space:nowrap;padding:4px 10px;border-radius:20px;border:1px solid var(--line);color:var(--mut)}.cloud.on{color:#2e7d4f;border-color:#2e7d4f}
+.step{font-size:13px;color:var(--mut);margin:6px 0 2px}
+.h{font-size:clamp(32px,9vw,46px);font-weight:800;text-wrap:balance;margin-bottom:16px}
+.screen{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+</style>
+<div class="bar" id="bar"></div>
+<main id="app"><p style="color:var(--mut)">Yuklanmoqda…</p></main>
+</div>
+
+<style>
+.maps{display:grid;gap:10px}
+.mapc{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;text-align:start;width:100%;padding:10px;border-radius:16px;border:2px solid var(--line);background:var(--card)}
+.mapc svg{width:76px;height:76px;border-radius:10px;display:block}
+.mapc h3{font-size:28px;font-weight:800}.mapc p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.cnt{font:800 22px "Saira Condensed",sans-serif;color:var(--acc);padding-right:6px}
+.big{display:grid;gap:12px}
+.bigb{width:100%;min-height:110px;border-radius:18px;border:0;text-align:start;padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.bigb h3{font-size:40px;font-weight:800}.bigb p{margin:0;font-size:15px;opacity:.85}
+.bigb.t{background:#c8892b;color:#1a1208}.bigb.ct{background:#3f6fb0;color:#fff}
+.sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.siteb{min-height:120px;border-radius:18px;border:2px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.siteb h3{font-size:48px;font-weight:800;color:var(--acc)}.siteb p{margin:0;font-size:13px;color:var(--mut)}
+</style>
+
+<style>
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;margin-bottom:12px}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mapbox{position:relative;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px}
+.mapbox.editing{border-color:var(--acc)}
+.mapwrap{position:relative;touch-action:none;border-radius:10px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.mapwrap svg{display:block;width:100%;height:auto;max-height:62vh;aspect-ratio:1}
+.mapbox.editing .mapwrap{cursor:crosshair}
+.zoom{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.zoom button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-size:22px;font-weight:600;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.zlvl{position:absolute;left:16px;top:16px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:12px;color:var(--mut);z-index:2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);padding:6px 4px 0}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tools label{position:relative;overflow:hidden;cursor:pointer}.tools input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.note{font-size:13px;color:var(--mut);margin:6px 2px 0}
+.editb{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--acc);color:#1a0d04;padding:10px 12px;border-radius:12px;margin-bottom:8px;font-size:15px}
+.editb span{opacity:.8;font-size:13px}.editb .btn{margin-left:auto;border-color:#1a0d04;color:#1a0d04;min-height:40px}
+.btn{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:transparent;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#1a0d04}
+.btn.yt{border-color:var(--acc)}.btn.done{background:#2e7d4f;border-color:#2e7d4f;color:#fff}.btn.red{border-color:var(--mol);color:var(--mol)}
+.addb{width:100%;justify-content:center;min-height:52px;border-style:dashed;border-color:var(--acc);font-size:17px;margin-top:16px}
+</style>
+
+<style>
+.list{display:grid;gap:12px;margin-top:12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.card.on{border-color:var(--acc)}
+.card h3{font-size:24px;font-weight:800;display:flex;gap:8px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}
+.tag{font:600 12px/1 Saira,sans-serif;padding:5px 8px;border-radius:6px;color:#fff;white-space:nowrap}
+.tag.smoke{background:#5d6670}.tag.molotov{background:var(--mol)}.tag.flash{background:#b38a00}.tag.he{background:var(--he)}
+.meta{font-size:13px;color:var(--mut);margin:4px 0 10px}
+.warn{font-size:13px;color:var(--mol);font-weight:600}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:96px 1fr;gap:10px;font-size:15px;overflow-wrap:anywhere}
+.steps b{font-family:"Saira Condensed",sans-serif;font-size:15px;color:var(--acc)}
+.why{margin:10px 0 0;font-size:14px;padding:8px 10px;border-radius:8px;background:var(--soft);overflow-wrap:anywhere;white-space:pre-wrap}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.shot{position:relative;aspect-ratio:16/10;border-radius:10px;border:2px dashed var(--line);background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:13px;color:var(--mut);overflow:hidden;cursor:pointer;padding:6px}
+.shot.has{border-style:solid;padding:0}.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:3px 6px;text-align:start}
+.shot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.shot .x{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:16px;z-index:2}
+.shot b{font-size:22px;color:var(--acc);line-height:1}
+.empty{padding:22px;text-align:center;color:var(--mut);background:var(--card);border-radius:16px;border:2px dashed var(--line)}
+.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding:10px;border-radius:10px;background:var(--soft);font-size:14px}
+@media(max-width:420px){.steps li{grid-template-columns:1fr;gap:0}.siteb h3{font-size:40px}}
+</style>
+
+<style>
+.form{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:16px;margin-top:16px;display:grid;gap:12px}
+.form h2{font-size:26px}
+.f label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.f small{color:var(--mut);font-weight:400}
+.f input,.f select,.f textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-size:16px}
+.f textarea{min-height:70px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plan{margin-top:20px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}
+.plan h2{font-size:24px;margin-bottom:8px}
+.plan textarea{width:100%;min-height:110px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-size:16px;resize:vertical}
+.prac{margin-top:16px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}
+.prac h2{font-size:24px;margin-bottom:6px}
+pre{overflow-x:auto;background:var(--bg);padding:10px;border-radius:8px;font-size:13px;margin:8px 0}
+.viewer{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9;padding:12px}
+.viewer.open{display:flex}.viewer img{max-width:100%;max-height:100%;border-radius:8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:10;max-width:90vw}#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div id="toast" role="status"></div>
+<div class="viewer" id="viewer" role="dialog" aria-label="Rasm"><img alt=""></div>
+
+<script>
+{
+const MAPS=[{id:'dust2',n:'Dust2'},{id:'mirage',n:'Mirage'},{id:'inferno',n:'Inferno'},{id:'nuke',n:'Nuke'},{id:'ancient',n:'Ancient'},{id:'anubis',n:'Anubis'},{id:'train',n:'Train'},{id:'overpass',n:'Overpass'},{id:'vertigo',n:'Vertigo'}];
+const SITED={dust2:{A:'Long, Short',B:'Tunnel, Darvoza',Mid:'Xbox, Eshiklar'},mirage:{A:'Ramp, Palace',B:'Apartments, Market',Mid:'Window, Connector'}};
+const TYPES=[{id:'smoke',n:'Smoke'},{id:'molotov',n:'Molotov'},{id:'flash',n:'Flash'},{id:'he',n:'HE'}];
+const TN={smoke:'Smoke',molotov:'Molotov',flash:'Flash',he:'HE'};
+const THR=['Oddiy throw','Jump-throw','Yurib throw','Yugurib jump-throw','Cho\'kkalab throw','Sakrab yurib throw'];
+
+/* Dust2 tuzilishi: foydalanuvchi bergan radar rasmiga moslab o'zimiz chizgan sxema (0-100, shimol tepada). [nom,x,y,w,h,guruh] */
+const D2A=[
+ ['B sayt',6,8,20,24,'B'],['Back plat',7,1.5,6,7,'B'],['',26,11,6,14,'B'],['Upper tunnel',9,31,9,10,'B'],['Tunnel',6,40,26,10,'B'],['Lower tunnel',27,37,17,6,'B'],['Outside tunnel',9,56,18,18,'B'],
+ ['CT mid',32,11,16,15,'Mid'],['Mid',43,26,9,30,'Mid'],['Top mid',38,56,28,10,'Mid'],['Xbox',49,36,11,6,'Mid'],
+ ['T spawn',5,74,30,21,''],['T ramp',29,84,20,13,''],['Outside long',43,65,22,30,'A'],['CT spawn',48,15,18,11,''],
+ ['A sayt',60,9,31,17,'A'],['Goose',77,3,13,7,'A'],['Short',60,26,6,16,'A'],['Long A',82,20,12,48,'A'],['Long',66,45,20,23,'A'],['Long doors',66,54,6,11,'A'],['Pit',90,52,5,13,'A']
+];
+const D2C=[[16,50,4,6],[66,18,16,8],[26,20,1,5]];
+const D2P=[['B darvoza',26,22,1],['B oyna',29,13,1],['Mid doors',46,34,1],['Xbox',48,40,0],['Goose',86,8,0],['Pit',92,58,0],['Long doors',69,60,0]];
+/* Mirage: foydalanuvchi bergan radar rasmiga moslab o'zimiz chizgan sxema (T spawn o'ngda, CT pastki chapda) */
+const MRA=[
+ ['B sayt',10.5,20.5,28,18,'B'],['Apartments',16,15.5,28,6,'B'],['Apps zina',40,21,20,5,'B'],['',54,15.5,22,5.5,'B'],['Apps kirish',66,19.5,20,5,'B'],['B short',38,28,7,9,'B'],
+ ['Market',16,38.5,16,8.5,'B'],['Kitchen',29,47,6,16,'B'],
+ ['Window',38,40,5,9,'Mid'],['Mid',43,38,30,14,'Mid'],['Top mid',66,24,8,14,'Mid'],['Connector',47,52,5,8,'Mid'],
+ ['Jungle',37,56,10,8,'A'],['CT spawn',29,63.5,6,12,''],['',23,67.5,6,6,''],['Ticket',34,76,11,6,'A'],['A sayt',46,64,15,21,'A'],['Ramp',58,58,16,12,'A'],['Palace',63.5,71,21,9,'A'],
+ ['T spawn',84,30,7,11,''],['',84,41,7,33,''],['T roof',74,55,10,6,'A']
+];
+const MRC=[[84,23,7,8],[61,66,4,6]];
+const MRP=[['Bench',12,24,1],['Market oyna',27,40,1],['Market eshik',31,47,1],['Firebox',54,72,1],['Stairs',45,62,1],['Trash can',88,34,1],['Triple',57,78,0]];
+
+const GEO={dust2:{A:D2A,C:D2C,P:D2P},mirage:{A:MRA,C:MRC,P:MRP}};
+const ROT0={dust2:{T:0,CT:180},mirage:{T:90,CT:0}};
+
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col=t=>t==='smoke'?'var(--smk)':t==='molotov'?'var(--mol)':t==='he'?'var(--he)':'var(--fl)';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* ---------- holat ---------- */
+let st={map:null,side:null,site:null,type:'all',sel:null,edit:null,form:null,ask:null};
+let LU={},DONE={},NOTES={},ROTU={};
+const IMG={},RADAR={},LOC={},CLA={};let CL=null,cloudState='wait',idbh=null;
+const VB={s:1,cx:50,cy:50};
+
+const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+LU=lsGet('cs2my_lu',{});DONE=lsGet('cs2my_done',{});NOTES=lsGet('cs2my_notes',{});ROTU=lsGet('cs2my_rot',{});st.type=lsGet('cs2my_type','all');
+const LOCAL_LU=new Set(Object.keys(LU));
+
+const rotOf=(m,s)=>{const k=m+'-'+s;return typeof ROTU[k]==='number'?ROTU[k]:((ROT0[m]||{})[s]||0)};
+const curDeg=()=>rotOf(st.map,st.side);
+const cur=()=>Object.values(LU).filter(l=>l.map===st.map&&l.side===st.side&&l.site===st.site&&(st.type==='all'||l.t===st.type)).sort((a,b)=>(a.c||0)-(b.c||0));
+const hasXY=l=>[l.fx,l.fy,l.tx,l.ty].every(n=>typeof n==='number');
+
+/* ---------- xarita ---------- */
+function mapSvg(o){
+ const mid=o.map||st.map,G=GEO[mid],items=o.items||[],mini=o.mini,hiG=o.site;
+ const deg=mini?0:rotOf(mid,st.side),R=deg!==0;
+ const P=(x,y)=>deg===90?[100-y,x]:deg===180?[100-x,100-y]:deg===270?[y,100-x]:[x,y];
+ const B=(x,y,w,h)=>{const[a,b]=P(x,y),[c,d]=P(x+w,y+h);return[Math.min(a,c),Math.min(b,d),Math.abs(c-a),Math.abs(d-b)]};
+ const RI=RADAR[mid],z=mini?1:VB.s,k=1/Math.sqrt(z);
+ const vb=mini?'0 0 100 100':`${VB.cx-50/z} ${VB.cy-50/z} ${100/z} ${100/z}`;
+ let s=`<svg viewBox="${vb}" ${mini?'aria-hidden="true"':`role="img" aria-label="${esc(MAPS.find(m=>m.id===mid).n)} xaritasi"`}><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs><rect x="-50" y="-50" width="200" height="200" fill="var(--wall)"/>`;
+ if(RI){s+=`<image href="${RI}" x="0" y="0" width="100" height="100" preserveAspectRatio="none" ${R?`transform="rotate(${deg} 50 50)"`:''}/>`;
+  if(G&&hiG&&!mini)s+=G.A.filter(a=>a[5]===hiG).map(a=>{const[x,y,w,h]=B(a[1],a[2],a[3],a[4]);return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="var(--acc)" stroke-width="${.4*k}" stroke-dasharray="1 .8" opacity=".7"/>`}).join('')}
+ else if(G){s+=G.C.map(a=>{const[x,y,w,h]=B(...a);return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--sand)"/>`}).join('');
+  s+=G.A.map(a=>{const[x,y,w,h]=B(a[1],a[2],a[3],a[4]),hi=hiG&&a[5]===hiG;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1" fill="${hi?'var(--hi)':'var(--sand)'}" ${hi?`stroke="var(--acc)" stroke-width="${.6*k}"`:''}/>`}).join('');
+  if(!mini)s+=G.A.filter(a=>a[0]&&a[3]*a[4]>60).map(a=>{const[x,y,w,h]=B(a[1],a[2],a[3],a[4]);return `<text x="${x+w/2}" y="${y+h/2}" text-anchor="middle" dominant-baseline="middle" font-size="${2.8*k}" fill="var(--lbl)" font-family="Saira" font-weight="600">${a[0]}</text>`}).join('')}
+ else s+=`<rect x="0" y="0" width="100" height="100" fill="var(--sand)" opacity=".5"/>${mini?'':`<text x="50" y="50" text-anchor="middle" font-size="4" fill="var(--lbl)" font-family="Saira" font-weight="600">Xarita rasmini yuklang ↓</text>`}`;
+ if(G&&!mini)s+=G.P.filter(p=>p[3]||RI).map(([n,x0,y0])=>{const[x,y]=P(x0,y0);return `<circle cx="${x}" cy="${y}" r="${.9*k}" fill="var(--ink)"/><text x="${x>80?x-1.4*k:x+1.4*k}" text-anchor="${x>80?'end':'start'}" y="${y-1.2*k}" font-size="${2.5*k}" fill="var(--ink)" stroke="var(--card)" stroke-width="${.5*k}" paint-order="stroke" font-family="Saira" font-weight="600">${n}</text>`}).join('');
+ s+=items.filter(hasXY).map(l=>{const on=st.edit?st.edit.id===l.id:(!st.sel||st.sel===l.id);const[fx,fy]=P(l.fx,l.fy),[tx,ty]=P(l.tx,l.ty);const mx=(fx+tx)/2+(ty-fy)*.15,my=(fy+ty)/2-(tx-fx)*.15-4;
+  return `<g opacity="${on?1:.18}" data-id="${esc(l.id)}"><path d="M${fx} ${fy}Q${mx} ${my} ${tx} ${ty}" fill="none" stroke="var(--acc)" stroke-width="${.8*k}" stroke-dasharray="${1.6*k} ${k}" marker-end="url(#ah)"/><circle cx="${tx}" cy="${ty}" r="${(l.t==='flash'?2.4:3.2)*k}" fill="${col(l.t)}" opacity=".8"/><circle cx="${fx}" cy="${fy}" r="${1.7*k}" fill="var(--ink)" stroke="var(--card)" stroke-width="${.5*k}"/></g>`}).join('');
+ if(!mini&&st.edit&&st.edit.f){const[ex,ey]=P(st.edit.f[0],st.edit.f[1]);s+=`<circle cx="${ex}" cy="${ey}" r="${2.2*k}" fill="var(--acc)" stroke="#fff" stroke-width="${.6*k}"/>`}
+ return s+'</svg>';
+}
+const unrot=(X,Y)=>{const d=curDeg();return d===90?[Y,100-X]:d===180?[100-X,100-Y]:d===270?[100-Y,X]:[X,Y]};
+function clampVB(){const h=50/VB.s;VB.cx=Math.min(100-h,Math.max(h,VB.cx));VB.cy=Math.min(100-h,Math.max(h,VB.cy))}
+function setVB(){const sv=document.querySelector('.mapwrap svg');if(!sv)return;clampVB();sv.setAttribute('viewBox',`${VB.cx-50/VB.s} ${VB.cy-50/VB.s} ${100/VB.s} ${100/VB.s}`);const z=$('zlvl');if(z)z.textContent=VB.s.toFixed(1)+'×'}
+function zoomTo(s,cx,cy){VB.s=Math.min(6,Math.max(1,s));if(cx!=null){VB.cx=cx;VB.cy=cy}clampVB();redrawMap()}
+function redrawMap(){const w=document.querySelector('.mapwrap');if(w)w.innerHTML=mapSvg({site:st.site,items:cur()});const z=$('zlvl');if(z)z.textContent=VB.s.toFixed(1)+'×'}
+
+/* ---------- ekranlar ---------- */
+function bar(){
+ const c=[st.map&&MAPS.find(m=>m.id===st.map).n,st.side&&(st.side+' taraf'),st.site&&(st.site==='Mid'?'Mid':st.site+' sayt')].filter(Boolean);
+ const mig=CL&&(Object.keys(LOC).some(K=>!CLA[K])||[...LOCAL_LU].some(id=>LU[id]&&!LU[id]._c));
+ $('bar').innerHTML=(st.map?`<button class="back" data-back aria-label="Orqaga">‹</button>`:'')+`<div class="crumb">${c.length?c.map(x=>`<span>${esc(x)}</span>`).join(''):'<span>Mening lineuplarim</span>'}</div>`
+  +`<span class="cloud ${cloudState}">${cloudState==='on'?'☁ Bulutda':cloudState==='wait'?'☁ …':'📱 Qurilmada'}</span>`
+  +(mig?`<button class="btn pri" style="width:100%;justify-content:center" data-migrate>Qurilmadagi ma'lumotlarni bulutga ko'chirish</button>`:'');
+}
+const countOf=(m,side,site)=>Object.values(LU).filter(l=>l.map===m&&(!side||l.side===side)&&(!site||l.site===site)).length;
+
+function screen(){
+ bar();let h='';
+ if(!st.map){
+  h=`<div class="step">1-qadam · 3</div><h1 class="h">Xaritani tanlang</h1><div class="maps">${MAPS.map(m=>{const n=countOf(m.id);return `<button class="mapc" data-map="${m.id}">${mapSvg({mini:1,map:m.id})}<span><h3>${m.n}</h3><p>${RADAR[m.id]?'Xarita rasmi qo\'yilgan':GEO[m.id]?'Sxema bor':'Xarita rasmini o\'zingiz qo\'yasiz'}</p></span><span class="cnt">${n||''}</span></button>`}).join('')}</div>`;
+ }else if(!st.side){
+  h=`<div class="step">2-qadam · 3</div><h1 class="h">Qaysi tarafdasiz?</h1><div class="big"><button class="bigb t" data-side="T"><h3>T taraf</h3><p>Hujum · ${countOf(st.map,'T')} ta lineup</p></button><button class="bigb ct" data-side="CT"><h3>CT taraf</h3><p>Himoya · ${countOf(st.map,'CT')} ta lineup</p></button></div>`;
+ }else if(!st.site){
+  h=`<div class="step">3-qadam · 3</div><h1 class="h">Qayerga borasiz?</h1><div class="sites">${['A','B','Mid'].map(s=>`<button class="siteb" data-site="${s}"><h3>${s}</h3><p>${(SITED[st.map]||{})[s]||''}</p><p>${countOf(st.map,st.side,s)} ta</p></button>`).join('')}</div>`;
+ }else{
+  const items=cur(),nk=st.map+'-'+st.side+'-'+st.site;
+  h=`<h1 class="h" style="margin-bottom:10px">${st.side} → ${st.site==='Mid'?'Mid':st.site+' sayt'}</h1>
+  <div class="chips">${[{id:'all',n:'Hammasi'},...TYPES].map(t=>`<button class="chip" data-type="${t.id}" aria-pressed="${st.type===t.id}">${t.n}</button>`).join('')}</div>
+  <div id="editbar">${editBar()}</div>
+  <div class="mapbox ${st.edit?'editing':''}"><div class="mapwrap" id="mapwrap">${mapSvg({site:st.site,items})}</div>
+   <div class="zoom"><button data-z="in" aria-label="Kattalashtirish">+</button><button data-z="out" aria-label="Kichiklashtirish">−</button><button data-z="reset" aria-label="Asl o'lcham" style="font-size:17px">⟲</button></div>
+   <span class="zlvl" id="zlvl">${VB.s.toFixed(1)}×</span>
+   <div class="legend"><span><i style="background:var(--ink)"></i>Turish</span><span><i style="background:var(--smk)"></i>Smoke</span><span><i style="background:var(--mol)"></i>Molotov</span><span><i style="background:var(--fl)"></i>Flash</span><span><i style="background:var(--he)"></i>HE</span></div></div>
+  <div class="tools"><label class="btn">🗺 ${RADAR[st.map]?'Xarita rasmini almashtirish':'Xarita rasmini qo\'yish'}<input type="file" accept="image/*" data-radar></label>${RADAR[st.map]?'<button class="btn" data-radarx>Rasmni olib tashlash</button>':''}<button class="btn" data-rot>↻ Burish (${curDeg()}°)</button></div>
+  <p class="note">Ikki barmoq bilan kattalashtiring, bitta barmoq bilan suring. “Burish” bilan o'z spawningizni pastga tushiring.</p>
+  ${st.form?formHtml():`<button class="btn addb" data-add>+ Yangi lineup qo'shish</button>`}
+  <div class="list" id="list">${listHtml(items)}</div>
+  <section class="plan"><h2>Jamoa taktikasi</h2><textarea id="note" placeholder="Masalan: 2 kishi outside tunneldan darvoza va oyna smoke, 1 kishi mid doors…">${esc(NOTES[nk]||'')}</textarea><div class="acts"><button class="btn" data-savenote>Saqlash</button></div></section>
+  <section class="prac"><h2>Mashq qilish (offline server)</h2>
+  <p style="margin:0;font-size:15px">Play → Practice → ${MAPS.find(m=>m.id===st.map).n} ni oching, konsolga (~) quyidagini joylang.</p>
+  <pre id="cfg">sv_cheats 1; bot_kick; mp_warmup_end; mp_freezetime 0; mp_roundtime_defuse 60; mp_restartgame 1; sv_infinite_ammo 1; ammo_grenade_limit_total 5; sv_grenade_trajectory_prac_pipreview 1; sv_showimpacts 1</pre>
+  <button class="btn" data-copy>Nusxa olish</button> <span id="copied" style="font-size:13px;color:var(--mut)"></span></section>`;
+ }
+ $('app').innerHTML=`<div class="screen">${h}</div>`;
+}
+function listHtml(items){return items.length?items.map(card).join(''):`<div class="empty">Bu yerda hali lineup yo'q. “+ Yangi lineup qo'shish” tugmasini bosing.</div>`}
+function editBar(){if(!st.edit)return '';const l=LU[st.edit.id];
+ return `<div class="editb"><b>${st.edit.f?'2/2':'1/2'}</b> ${st.edit.f?'Granata <u>tushadigan</u> joyni bosing':'Xaritada <u>turish</u> joyini bosing'} <span>(${esc(l?l.name:'')})</span><button class="btn" data-editx>Bekor qilish</button></div>`}
+function lineupOnly(){const eb=$('editbar');if(eb)eb.innerHTML=editBar();const mb=document.querySelector('.mapbox');if(mb)mb.classList.toggle('editing',!!st.edit);redrawMap();const ls=$('list');if(ls)ls.innerHTML=listHtml(cur())}
+
+const CAP={stand:'1 · Turish joyi',aim:'2 · Nishon (crosshair)'};
+function shot(id,k){const key=id+'|'+k,v=IMG[key];
+ return v?`<div class="shot has" data-view="${esc(key)}"><img src="${esc(v)}" alt="${CAP[k]}"><span class="cap">${CAP[k]}</span><button class="x" data-del="${esc(key)}" aria-label="O'chirish">×</button></div>`
+ :`<label class="shot"><b>+</b>${CAP[k]}<br>rasm qo'shish<input type="file" accept="image/*" data-up="${esc(key)}"></label>`}
+function card(l){const id=esc(l.id),url=typeof l.url==='string'&&/^https:\/\//.test(l.url)?l.url:'';
+ return `<article class="card ${st.sel===l.id?'on':''}" data-card="${id}">
+  <h3><span class="tag ${esc(l.t)}">${TN[l.t]||'?'}</span>${esc(l.name)}</h3>
+  <div class="meta">${l.from?'Qayerdan: '+esc(l.from)+' · ':''}${esc(l.thr||'')}</div>
+  ${hasXY(l)?'':'<div class="warn">Xaritada nuqta qo\'yilmagan — “📍 Nuqtalar” ni bosing</div>'}
+  ${l.stand||l.aim||l.thr?`<ul class="steps">${l.stand?`<li><b>1 · Turish</b><span>${esc(l.stand)}</span></li>`:''}${l.aim?`<li><b>2 · Nishon</b><span>${esc(l.aim)}</span></li>`:''}${l.thr?`<li><b>3 · Otish</b><span>${esc(l.thr)}</span></li>`:''}</ul>`:''}
+  ${l.why?`<p class="why">${esc(l.why)}</p>`:''}
+  <div class="shots">${['stand','aim'].map(k=>shot(l.id,k)).join('')}</div>
+  <div class="acts">${url?`<a class="btn yt" href="${esc(url)}" target="_blank" rel="noopener">▶ Video</a>`:''}<button class="btn" data-pts="${id}">📍 Nuqtalar</button><button class="btn" data-edt="${id}">✏ Tahrirlash</button><button class="btn ${DONE[l.id]?'done':''}" data-done="${id}">${DONE[l.id]?"✓ O'rgandim":"O'rgandim"}</button><button class="btn red" data-delask="${id}" aria-label="O'chirish">🗑</button></div>
+  ${st.ask===l.id?`<div class="confirm">Bu lineup va uning rasmlari o'chirilsinmi?<button class="btn red" data-delyes="${id}">Ha, o'chirish</button><button class="btn" data-delno>Yo'q</button></div>`:''}
+ </article>`}
+
+function formHtml(){const f=st.form;
+ return `<form class="form" id="lform"><h2>${f.id?'Lineupni tahrirlash':'Yangi lineup'}</h2>
+  <div class="f"><label for="f-name">Nomi *</label><input id="f-name" required maxlength="80" value="${esc(f.name||'')}" placeholder="Masalan: B darvoza smoke"></div>
+  <div class="f"><label>Granata turi</label><div class="seg">${TYPES.map(t=>`<button type="button" data-ft="${t.id}" aria-pressed="${(f.t||'smoke')===t.id}">${t.n}</button>`).join('')}</div></div>
+  <div class="f"><label for="f-from">Qayerdan <small>(qisqa)</small></label><input id="f-from" maxlength="80" value="${esc(f.from||'')}" placeholder="Outside tunnel burchagi"></div>
+  <div class="f"><label for="f-stand">1 · Turish joyi</label><textarea id="f-stand" maxlength="500" placeholder="Qayerda va qanday turish kerak">${esc(f.stand||'')}</textarea></div>
+  <div class="f"><label for="f-aim">2 · Nishon</label><textarea id="f-aim" maxlength="500" placeholder="Crosshairni qayerga qo'yish kerak">${esc(f.aim||'')}</textarea></div>
+  <div class="f"><label for="f-thr">3 · Otish turi</label><input id="f-thr" list="thrl" maxlength="60" value="${esc(f.thr||'')}" placeholder="Jump-throw"><datalist id="thrl">${THR.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div>
+  <div class="f"><label for="f-why">Izoh <small>(nima uchun kerak, eslatma)</small></label><textarea id="f-why" maxlength="800">${esc(f.why||'')}</textarea></div>
+  <div class="f"><label for="f-url">Video havolasi <small>(https://… ixtiyoriy)</small></label><input id="f-url" type="url" inputmode="url" maxlength="400" value="${esc(f.url||'')}" placeholder="https://youtu.be/…"></div>
+  <div class="acts"><button class="btn pri" type="submit">${f.id?'Saqlash':'Saqlash va nuqtalarni qo\'yish'}</button><button class="btn" type="button" data-fcancel>Bekor qilish</button></div>
+ </form>`}
+
+/* ---------- saqlash: bulut (assets + db) yoki qurilma ---------- */
+const dbp=new Promise(r=>{try{const q=indexedDB.open('cs2my',1);q.onupgradeneeded=()=>q.result.createObjectStore('img');q.onsuccess=()=>{idbh=q.result;r()};q.onerror=()=>r()}catch(e){r()}});
+const idb=(m,k,v)=>new Promise(r=>{if(!idbh)return r();try{const t=idbh.transaction('img',m==='get'?'readonly':'readwrite').objectStore('img');const q=m==='get'?t.get(k):m==='put'?t.put(v,k):m==='keys'?t.getAllKeys():t.delete(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(e){r()}});
+const did=K=>'k_'+K.replace(/[^A-Za-z0-9-]/g,'_');
+const setVal=(K,v)=>{const T=K.startsWith('radar|')?RADAR:IMG,k=K.startsWith('radar|')?K.slice(6):K;if(v)T[k]=v;else delete T[k]};
+function toBlob(d){const[h,b64]=d.split(','),mime=h.slice(5,h.indexOf(';')),bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:mime})}
+function refresh(){if(st.form){bar();return}if(st.site)lineupOnly();else screen()}
+async function loadLocal(){await dbp;const keys=(await idb('keys'))||[];for(const K of keys){const v=await idb('get',K);if(v){LOC[K]=v;if(!CLA[K])setVal(K,v)}}}
+const cleanLU=v=>{const o={};for(const k of['id','map','side','site','t','name','from','stand','aim','thr','why','url'])if(typeof v[k]==='string')o[k]=v[k].slice(0,900);for(const k of['fx','fy','tx','ty','c'])if(typeof v[k]==='number'&&isFinite(v[k]))o[k]=v[k];return o};
+async function initCloud(){
+ const t=setTimeout(()=>{if(cloudState==='wait'){cloudState='off';bar()}},10000);
+ try{const[d,u,as]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('assets')]);
+  if(!d||!u||!as)throw 0;const id=await u.id();if(!id)throw 0;
+  const colr=d.collection('data/users/'+id);const snap=await colr.get();
+  for(const doc of snap.docs){const v=doc.data()||{};
+   if(doc.id.startsWith('lu_')&&typeof v.id==='string'&&typeof v.name==='string'){const o=cleanLU(v);o._c=1;LU[o.id]=o}
+   else if(doc.id==='done'&&Array.isArray(v.ids)){for(const k of v.ids)if(typeof k==='string')DONE[k]=true}
+   else if(doc.id==='notes'&&v.v&&typeof v.v==='object'){for(const k in v.v)if(typeof v.v[k]==='string'&&!NOTES[k])NOTES[k]=v.v[k]}
+   else if(doc.id==='rot'&&v.v&&typeof v.v==='object'){for(const k in v.v)if(typeof v.v[k]==='number')ROTU[k]=v.v[k]}
+   else if(typeof v.k==='string'&&typeof v.a==='string'&&/^[\w-]+$/.test(v.a)){CLA[v.k]=v.a;setVal(v.k,'/_blob/'+v.a)}}
+  CL={col:colr,as};cloudState='on';
+ }catch(e){cloudState='off'}
+ clearTimeout(t);if(st.form)bar();else screen();
+}
+function persistLU(l){lsSet('cs2my_lu',LU);if(CL){const o=cleanLU(l);CL.col.doc('lu_'+l.id).set(o).then(()=>{if(LU[l.id])LU[l.id]._c=1;lsSet('cs2my_lu',LU)}).catch(()=>toast("Bulutga saqlab bo'lmadi — qurilmada saqlandi"))}}
+function removeLU(id){delete LU[id];lsSet('cs2my_lu',LU);if(CL)CL.col.doc('lu_'+id).delete().catch(()=>{});for(const k of['stand','aim'])delImg(id+'|'+k);delete DONE[id];saveDone()}
+function saveDone(){lsSet('cs2my_done',DONE);if(CL)CL.col.doc('done').set({ids:Object.keys(DONE).filter(k=>DONE[k])}).catch(()=>{})}
+function saveNotes(){lsSet('cs2my_notes',NOTES);if(CL)CL.col.doc('notes').set({v:NOTES}).catch(()=>{})}
+function saveRot(){lsSet('cs2my_rot',ROTU);if(CL)CL.col.doc('rot').set({v:ROTU}).catch(()=>{})}
+async function putImg(K,dataUrl){
+ if(CL){try{const r=await CL.as.upload(toBlob(dataUrl));const old=CLA[K];await CL.col.doc(did(K)).set({k:K,a:r.id});CLA[K]=r.id;setVal(K,r.url||('/_blob/'+r.id));if(old&&old!==r.id)CL.as.delete(old).catch(()=>{});if(LOC[K]){delete LOC[K];idb('del',K)}return true}catch(e){toast("Bulutga yuklab bo'lmadi — rasm qurilmada saqlandi")}}
+ LOC[K]=dataUrl;setVal(K,dataUrl);await idb('put',K,dataUrl);return false;
+}
+async function delImg(K){if(CL&&CLA[K]){const a=CLA[K];delete CLA[K];try{await CL.col.doc(did(K)).delete();await CL.as.delete(a)}catch(e){}}if(LOC[K]){delete LOC[K];idb('del',K)}setVal(K,null)}
+async function migrate(){
+ for(const id of LOCAL_LU)if(LU[id]&&!LU[id]._c)persistLU(LU[id]);
+ const ks=Object.keys(LOC).filter(K=>!CLA[K]);let n=0;
+ for(const K of ks){toast(`Rasmlar: ${++n} / ${ks.length}`);await putImg(K,LOC[K])}
+ saveDone();saveNotes();saveRot();toast("Hammasi bulutga ko'chirildi");setTimeout(()=>{bar();refresh()},600);
+}
+let tt;function toast(m){const el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2600)}
+function shrink(file,type,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL(type,.85))};im.onerror=rej;im.src=u})}
+
+/* ---------- hodisalar ---------- */
+document.addEventListener('change',async e=>{
+ const ds=e.target.dataset||{},f=e.target.files&&e.target.files[0];if(!f)return;
+ const K='radar' in ds?'radar|'+st.map:ds.up;if(!K)return;const rad=K.startsWith('radar|');
+ toast(CL?'Bulutga yuklanmoqda…':'Saqlanmoqda…');
+ try{const d=await shrink(f,rad?'image/png':'image/jpeg',rad?1400:1280);const okc=await putImg(K,d);toast(okc?'Bulutda saqlandi':'Qurilmada saqlandi');rad?screen():refresh()}catch(err){toast("Rasmni o'qib bo'lmadi")}
+});
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='lform')return;e.preventDefault();
+ const g=id=>$(id).value.trim(),name=g('f-name');if(!name){$('f-name').focus();return}
+ let url=g('f-url');if(url&&!/^https:\/\//i.test(url))url='';
+ const f=st.form,isNew=!f.id,id=f.id||uid(),old=LU[id]||{};
+ const l={...old,id,map:st.map,side:st.side,site:st.site,t:f.t||'smoke',name,from:g('f-from'),stand:g('f-stand'),aim:g('f-aim'),thr:g('f-thr'),why:g('f-why'),url,c:old.c||Date.now()};
+ LU[id]=l;persistLU(l);st.form=null;st.sel=id;
+ if(isNew){st.edit={id,f:null}}
+ screen();if(isNew)document.querySelector('.mapbox')?.scrollIntoView({behavior:'smooth',block:'center'});else document.querySelector(`[data-card="${CSS.escape(id)}"]`)?.scrollIntoView({behavior:'smooth',block:'center'});
+ toast(isNew?'Saqlandi — endi xaritada nuqtalarni qo\'ying':'Saqlandi');
+});
+const go=()=>{st.sel=null;st.edit=null;st.form=null;st.ask=null;VB.s=1;VB.cx=50;VB.cy=50;screen();window.scrollTo(0,0)};
+document.addEventListener('click',e=>{
+ const T=e.target,c=s=>T.closest(s);let x;
+ if(c('#mapwrap'))return; /* xarita bosishlari pointer hodisalarida */
+ if(c('[data-back]')){if(st.site)st.site=null;else if(st.side)st.side=null;else st.map=null;return go()}
+ if(x=c('[data-map]')){st.map=x.dataset.map;return go()}
+ if(x=c('[data-side]')){st.side=x.dataset.side;return go()}
+ if(x=c('[data-site]')){st.site=x.dataset.site;return go()}
+ if(x=c('[data-type]')){st.type=x.dataset.type;st.sel=null;lsSet('cs2my_type',st.type);document.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===st.type));return lineupOnly()}
+ if(x=c('[data-z]')){const z=x.dataset.z;if(z==='reset'){VB.s=1;VB.cx=50;VB.cy=50;redrawMap()}else zoomTo(VB.s*(z==='in'?1.5:1/1.5));return}
+ if(c('[data-rot]')){const k=st.map+'-'+st.side;ROTU[k]=(curDeg()+90)%360;saveRot();VB.s=1;VB.cx=50;VB.cy=50;return screen()}
+ if(c('[data-add]')){st.form={t:'smoke'};st.edit=null;screen();setTimeout(()=>$('f-name')?.focus(),50);return}
+ if(x=c('[data-edt]')){st.form={...LU[x.dataset.edt]};st.edit=null;screen();$('lform')?.scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(c('[data-fcancel]')){st.form=null;return screen()}
+ if(x=c('[data-ft]')){st.form.t=x.dataset.ft;document.querySelectorAll('[data-ft]').forEach(b=>b.setAttribute('aria-pressed',b===x));return}
+ if(x=c('[data-pts]')){st.edit={id:x.dataset.pts,f:null};st.sel=x.dataset.pts;lineupOnly();document.querySelector('.mapbox')?.scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(c('[data-editx]')){st.edit=null;return lineupOnly()}
+ if(x=c('[data-delask]')){st.ask=x.dataset.delask;return lineupOnly()}
+ if(c('[data-delno]')){st.ask=null;return lineupOnly()}
+ if(x=c('[data-delyes]')){removeLU(x.dataset.delyes);st.ask=null;toast("O'chirildi");return lineupOnly()}
+ if(c('[data-savenote]')){NOTES[st.map+'-'+st.side+'-'+st.site]=$('note').value;saveNotes();return toast('Taktika saqlandi')}
+ if(c('[data-copy]')){navigator.clipboard.writeText($('cfg').textContent).then(()=>$('copied').textContent='Nusxa olindi',()=>$('copied').textContent="Matnni qo'lda belgilab oling");return}
+ if(c('[data-migrate]')){migrate();return}
+ if(x=c('[data-del]')){delImg(x.dataset.del).then(lineupOnly);return}
+ if(x=c('[data-view]')){$('viewer').querySelector('img').src=IMG[x.dataset.view];$('viewer').classList.add('open');return}
+ if(c('#viewer')){$('viewer').classList.remove('open');return}
+ if(c('[data-radarx]')){delImg('radar|'+st.map).then(screen);return}
+ if(c('label')||c('a')||c('form'))return;
+ if(x=c('[data-done]')){DONE[x.dataset.done]=!DONE[x.dataset.done];saveDone();return lineupOnly()}
+ if(x=c('[data-card]')){const id=x.dataset.card;st.sel=st.sel===id?null:id;lineupOnly();document.querySelector('.mapbox')?.scrollIntoView({behavior:'smooth',block:'start'})}
+});
+
+/* xarita: zoom (pinch, g'ildirak), surish, bosish */
+const PT=new Map();let gest=null;
+const svgPt=(sv,cx,cy)=>{const p=sv.createSVGPoint();p.x=cx;p.y=cy;const m=sv.getScreenCTM();return m?p.matrixTransform(m.inverse()):null};
+document.addEventListener('pointerdown',e=>{const w=e.target.closest('#mapwrap');if(!w)return;
+ PT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{w.setPointerCapture(e.pointerId)}catch(_){}
+ if(PT.size===1)gest={type:'tap',sx:e.clientX,sy:e.clientY,cx:VB.cx,cy:VB.cy,t:e.target};
+ else if(PT.size===2){const[a,b]=[...PT.values()];const sv=w.querySelector('svg'),r=sv.getBoundingClientRect();
+  gest={type:'pinch',d0:Math.hypot(a.x-b.x,a.y-b.y),s0:VB.s,mx:(a.x+b.x)/2,my:(a.y+b.y)/2,cx:VB.cx,cy:VB.cy,r}}
+});
+document.addEventListener('pointermove',e=>{if(!PT.has(e.pointerId)||!gest)return;PT.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ const sv=document.querySelector('#mapwrap svg');if(!sv)return;const r=sv.getBoundingClientRect(),u=(100/VB.s)/r.width;
+ if(gest.type!=='pinch'&&PT.size===1){const dx=e.clientX-gest.sx,dy=e.clientY-gest.sy;if(gest.type==='tap'&&Math.hypot(dx,dy)>8&&VB.s>1)gest.type='pan';
+  if(gest.type==='pan'){VB.cx=gest.cx-dx*u;VB.cy=gest.cy-dy*u;setVB()}}
+ else if(gest.type==='pinch'&&PT.size===2){const[a,b]=[...PT.values()],d=Math.hypot(a.x-b.x,a.y-b.y);
+  const ns=Math.min(6,Math.max(1,gest.s0*d/gest.d0));
+  const fx=(gest.mx-gest.r.left)/gest.r.width,fy=(gest.my-gest.r.top)/gest.r.height;
+  const wx=gest.cx-50/gest.s0+fx*100/gest.s0,wy=gest.cy-50/gest.s0+fy*100/gest.s0;
+  const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,fx2=(mx-gest.r.left)/gest.r.width,fy2=(my-gest.r.top)/gest.r.height;
+  VB.s=ns;VB.cx=wx-fx2*100/ns+50/ns;VB.cy=wy-fy2*100/ns+50/ns;setVB()}
+});
+const endPt=e=>{if(!PT.has(e.pointerId))return;PT.delete(e.pointerId);if(!gest)return;
+ if(gest.type==='pinch'){if(PT.size===0){gest=null;redrawMap()}else gest={type:'pinched'};return}
+ if(gest.type==='pan'){gest=null;redrawMap();return}
+ if(gest.type==='tap'&&e.type==='pointerup'&&PT.size===0){const t=gest.t;gest=null;mapTap(e,t)}else if(PT.size===0){gest=null;redrawMap()}};
+document.addEventListener('pointerup',endPt);document.addEventListener('pointercancel',endPt);
+document.addEventListener('wheel',e=>{const w=e.target.closest('#mapwrap');if(!w)return;e.preventDefault();const sv=w.querySelector('svg'),p=svgPt(sv,e.clientX,e.clientY);if(!p)return;
+ const ns=Math.min(6,Math.max(1,VB.s*(e.deltaY<0?1.2:1/1.2))),r=sv.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+ VB.s=ns;VB.cx=p.x-fx*100/ns+50/ns;VB.cy=p.y-fy*100/ns+50/ns;clampVB();redrawMap()},{passive:false});
+function mapTap(e,t){const sv=document.querySelector('#mapwrap svg');if(!sv)return;
+ if(st.edit){const p=svgPt(sv,e.clientX,e.clientY);if(!p)return;
+  const q=unrot(Math.max(0,Math.min(100,p.x)),Math.max(0,Math.min(100,p.y))).map(n=>Math.round(n*10)/10);
+  if(!st.edit.f){st.edit.f=q;return lineupOnly()}
+  const l=LU[st.edit.id];if(l){l.fx=st.edit.f[0];l.fy=st.edit.f[1];l.tx=q[0];l.ty=q[1];persistLU(l)}
+  st.sel=st.edit.id;st.edit=null;lineupOnly();toast('Nuqtalar saqlandi');return}
+ const g=t&&t.closest&&t.closest('g[data-id]');if(g){const id=g.dataset.id;st.sel=st.sel===id?null:id;lineupOnly();if(st.sel)document.querySelector(`[data-card="${CSS.escape(id)}"]`)?.scrollIntoView({behavior:'smooth',block:'center'})}
+}
+
+screen();loadLocal().then(refresh);initCloud();
+}
+</script>
+</body>
+</html>
