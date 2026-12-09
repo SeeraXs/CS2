@@ -19,6 +19,19 @@ Shaxsiy CS2 granata (lineup) daftari. Telefon uchun moslangan bitta sahifali ilo
 Boshqa joydan (masalan GitHub Pages) ochilsa, ma'lumotlar o'sha brauzerning o'zida
 (localStorage va IndexedDB) saqlanadi.
 
+## PWA (telefonga o'rnatish)
+
+GitHub Pages yoki boshqa HTTPS saytdan ochilganda ilovani telefonga o'rnatish mumkin:
+
+- Android (Chrome): bosh sahifadagi “📲 Ilovani telefonga o'rnatish” tugmasi yoki brauzer menyusidagi o'rnatish bandi
+- iPhone (Safari): Ulashish → “Bosh ekranga”
+
+O'rnatilgandan keyin ilova o'z oynasida ochiladi va internetsiz ham ishlaydi
+(service worker sahifani keshlaydi). claude.ai ichida PWA qismi o'chiq turadi.
+
 ## Fayllar
 
 - `index.html` — butun ilova (HTML, CSS, JavaScript bitta faylda)
+- `manifest.webmanifest` — ilova nomi, ranglari va ikonkalari
+- `sw.js` — offline ishlash uchun service worker
+- `icons/` — ilova ikonkalari

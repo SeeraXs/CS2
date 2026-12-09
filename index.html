@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mening CS2 Lineuplarim</title>
 <meta name="claude:search" content="CS2 uchun o'z lineup daftaringiz: xaritani, tarafni (T yoki CT) va saytni tanlab, smoke, molotov va flash lineuplarini o'zingiz qo'shasiz, xaritada turish va tushish nuqtalarini belgilaysiz, skrinshot va video havola biriktirasiz. Xaritani kattalashtirish (zoom), burish va o'z radar rasmini qo'yish mumkin. Lineup daftari, nade notebook.">
+<meta name="theme-color" content="#15120e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CS2 Lineup">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -223,7 +231,7 @@ const countOf=(m,side,site)=>Object.values(LU).filter(l=>l.map===m&&(!side||l.si
 function screen(){
  bar();let h='';
  if(!st.map){
-  h=`<div class="step">1-qadam · 3</div><h1 class="h">Xaritani tanlang</h1><div class="maps">${MAPS.map(m=>{const n=countOf(m.id);return `<button class="mapc" data-map="${m.id}">${mapSvg({mini:1,map:m.id})}<span><h3>${m.n}</h3><p>${RADAR[m.id]?'Xarita rasmi qo\'yilgan':GEO[m.id]?'Sxema bor':'Xarita rasmini o\'zingiz qo\'yasiz'}</p></span><span class="cnt">${n||''}</span></button>`}).join('')}</div>`;
+  h=`${instEvt?'<button class="btn pri" data-install style="width:100%;justify-content:center;margin-bottom:12px">📲 Ilovani telefonga o\'rnatish</button>':''}<div class="step">1-qadam · 3</div><h1 class="h">Xaritani tanlang</h1><div class="maps">${MAPS.map(m=>{const n=countOf(m.id);return `<button class="mapc" data-map="${m.id}">${mapSvg({mini:1,map:m.id})}<span><h3>${m.n}</h3><p>${RADAR[m.id]?'Xarita rasmi qo\'yilgan':GEO[m.id]?'Sxema bor':'Xarita rasmini o\'zingiz qo\'yasiz'}</p></span><span class="cnt">${n||''}</span></button>`}).join('')}</div>`;
  }else if(!st.side){
   h=`<div class="step">2-qadam · 3</div><h1 class="h">Qaysi tarafdasiz?</h1><div class="big"><button class="bigb t" data-side="T"><h3>T taraf</h3><p>Hujum · ${countOf(st.map,'T')} ta lineup</p></button><button class="bigb ct" data-side="CT"><h3>CT taraf</h3><p>Himoya · ${countOf(st.map,'CT')} ta lineup</p></button></div>`;
  }else if(!st.site){
@@ -367,6 +375,7 @@ document.addEventListener('click',e=>{
  if(c('[data-savenote]')){NOTES[st.map+'-'+st.side+'-'+st.site]=$('note').value;saveNotes();return toast('Taktika saqlandi')}
  if(c('[data-copy]')){navigator.clipboard.writeText($('cfg').textContent).then(()=>$('copied').textContent='Nusxa olindi',()=>$('copied').textContent="Matnni qo'lda belgilab oling");return}
  if(c('[data-migrate]')){migrate();return}
+ if(c('[data-install]')&&instEvt){const ev=instEvt;instEvt=null;ev.prompt();ev.userChoice.finally(()=>screen());return}
  if(x=c('[data-del]')){delImg(x.dataset.del).then(lineupOnly);return}
  if(x=c('[data-view]')){$('viewer').querySelector('img').src=IMG[x.dataset.view];$('viewer').classList.add('open');return}
  if(c('#viewer')){$('viewer').classList.remove('open');return}
@@ -413,6 +422,11 @@ function mapTap(e,t){const sv=document.querySelector('#mapwrap svg');if(!sv)retu
  const g=t&&t.closest&&t.closest('g[data-id]');if(g){const id=g.dataset.id;st.sel=st.sel===id?null:id;lineupOnly();if(st.sel)document.querySelector(`[data-card="${CSS.escape(id)}"]`)?.scrollIntoView({behavior:'smooth',block:'center'})}
 }
 
+/* PWA: GitHub Pages kabi oddiy saytda o'rnatish va offline ishlash (claude.ai ichida o'chiq) */
+let instEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if(!st.map)screen()});
+window.addEventListener('appinstalled',()=>{instEvt=null;toast("Ilova o'rnatildi");if(!st.map)screen()});
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude\.ai$|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 screen();loadLocal().then(refresh);initCloud();
 }
 </script>
