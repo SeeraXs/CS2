@@ -1,5 +1,5 @@
 /* Mening CS2 Lineuplarim — service worker: ilovani internetsiz ham ochish uchun */
-const CACHE = 'cs2-lineup-v6';
+const CACHE = 'cs2-lineup-v7';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

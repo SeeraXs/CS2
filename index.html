@@ -154,12 +154,14 @@ pre{overflow-x:auto;background:var(--bg);padding:10px;border-radius:8px;font-siz
 .viewer{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9;padding:12px}
 .viewer.open{display:flex}.viewer{touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none}.viewer img{max-width:100%;max-height:100%;border-radius:8px;transform-origin:center;-webkit-user-drag:none;image-rendering:auto}
 .vbar{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:2;align-items:center}.vbar button{width:48px;height:48px;border-radius:12px;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:24px;line-height:1}.vbar span{color:#fff;font-size:14px;min-width:40px;text-align:center}
+.vnav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:72px;border:0;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;font-size:36px;line-height:1;z-index:2}.vprev{left:8px}.vnext{right:8px}.vnav[hidden]{display:none}
+.vinfo{position:absolute;left:0;right:0;bottom:40px;text-align:center;color:#fff;font-size:15px;font-weight:600;pointer-events:none;text-shadow:0 1px 3px #000}
 .vhint{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font-size:13px;pointer-events:none}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:10;max-width:90vw}#toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <script type="application/json" id="snap">null</script>
 <div id="toast" role="status"></div>
-<div class="viewer" id="viewer" role="dialog" aria-label="Rasm"><img alt="" draggable="false"><div class="vbar"><span id="vz">1.0×</span><button data-vz="out" aria-label="Kichiklashtirish">−</button><button data-vz="in" aria-label="Kattalashtirish">+</button><button data-vx aria-label="Yopish">×</button></div><div class="vhint">Ikki barmoq yoki ikki marta bosib kattalashtiring, suring</div></div>
+<div class="viewer" id="viewer" role="dialog" aria-label="Rasm"><img alt="" draggable="false"><div class="vbar"><span id="vz">1.0×</span><button data-vz="out" aria-label="Kichiklashtirish">−</button><button data-vz="in" aria-label="Kattalashtirish">+</button><button data-vx aria-label="Yopish">×</button></div><button class="vnav vprev" data-vnav="-1" aria-label="Oldingi rasm">‹</button><button class="vnav vnext" data-vnav="1" aria-label="Keyingi rasm">›</button><div class="vinfo"><span id="vcount"></span> <span id="vcap"></span></div><div class="vhint">Chapga-o'ngga surib rasmlarni almashtiring · ikki marta bosib kattalashtiring</div></div>
 
 <script>
 {
@@ -438,7 +440,8 @@ document.addEventListener('click',e=>{
  if(x=c('[data-capedit]')){st.capEdit=x.dataset.capedit;lineupOnly();const i=document.querySelector('[data-capin]');if(i){i.focus();i.select()}return}
  if(c('[data-capin]'))return;
  if(x=c('[data-del]')){const key=x.dataset.del,[lid,kk]=key.split('|');if(kk&&kk[0]==='x'&&LU[lid]){LU[lid].xs=JSON.stringify(xsOf(LU[lid]).filter(o=>o.k!==kk));persistLU(LU[lid])}delImg(key).then(lineupOnly);return}
- if(x=c('[data-view]')){$('viewer').querySelector('img').src=IMG[x.dataset.view];ZV.s=1;vApply();$('viewer').classList.add('open');V_PUSHED=true;pushH();return}
+ if(x=c('[data-view]')){const key=x.dataset.view,lid=key.split('|')[0];VL=['stand','aim',...xsOf(LU[lid]).map(o=>o.k)].map(k=>lid+'|'+k).filter(k=>IMG[k]);VI=Math.max(0,VL.indexOf(key));if(!VL.length){VL=[key];VI=0}showV();$('viewer').classList.add('open');V_PUSHED=true;pushH();return}
+ if(x=c('[data-vnav]')){vStep(+x.dataset.vnav);return}
  if(c('[data-vx]')){closeViewerBtn();return}
  if(x=c('[data-vz]')){vZoom(ZV.s*(x.dataset.vz==='in'?1.6:1/1.6),0,0);return}
  if(c('#viewer'))return;
@@ -487,19 +490,24 @@ function mapTap(e,t){const sv=document.querySelector('#mapwrap svg');if(!sv)retu
 }
 
 /* rasm ko'rgich: zoom va surish */
-const ZV={s:1,x:0,y:0},VPT=new Map();let vg=null,lastTap=0;
+const ZV={s:1,x:0,y:0},VPT=new Map();let vg=null,lastTap=0,VL=[],VI=0;
+function showV(){const k=VL[VI],lid=k.split('|')[0],kk=k.split('|')[1];$('viewer').querySelector('img').src=IMG[k]||'';ZV.s=1;vApply();
+ const many=VL.length>1;$('vcount').textContent=many?`${VI+1} / ${VL.length}`:'';$('vcap').textContent=LU[lid]?capOf(LU[lid],kk):'';
+ document.querySelectorAll('.vnav').forEach(b=>b.hidden=!many)}
+function vStep(d){if(VL.length<2)return;VI=(VI+d+VL.length)%VL.length;showV()}
 function vApply(){const im=$('viewer').querySelector('img');if(ZV.s<=1.001){ZV.s=1;ZV.x=0;ZV.y=0}im.style.transform=`translate(${ZV.x}px,${ZV.y}px) scale(${ZV.s})`;$('vz').textContent=ZV.s.toFixed(1)+'×'}
 function vZoom(ns,px,py){ns=Math.min(8,Math.max(1,ns));const r=ns/ZV.s;ZV.x=px-(px-ZV.x)*r;ZV.y=py-(py-ZV.y)*r;ZV.s=ns;vApply()}
 function vClose(){$('viewer').classList.remove('open');ZV.s=1;vApply()}
 const vRel=(x,y)=>{const r=$('viewer').getBoundingClientRect();return[x-r.left-r.width/2,y-r.top-r.height/2]};
 const V=$('viewer');
-V.addEventListener('pointerdown',e=>{if(e.target.closest('.vbar'))return;VPT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{V.setPointerCapture(e.pointerId)}catch(_){}
+V.addEventListener('pointerdown',e=>{if(e.target.closest('.vbar,.vnav'))return;VPT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{V.setPointerCapture(e.pointerId)}catch(_){}
  if(VPT.size===1)vg={type:'tap',sx:e.clientX,sy:e.clientY,x:ZV.x,y:ZV.y,onImg:e.target.tagName==='IMG'};
  else if(VPT.size===2){const[a,b]=[...VPT.values()];vg={type:'pinch',d:Math.hypot(a.x-b.x,a.y-b.y)}}});
 V.addEventListener('pointermove',e=>{if(!VPT.has(e.pointerId)||!vg)return;VPT.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(vg.type==='pinch'&&VPT.size===2){const[a,b]=[...VPT.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(vg.d>0){const[px,py]=vRel((a.x+b.x)/2,(a.y+b.y)/2);vZoom(ZV.s*d/vg.d,px,py)}vg.d=d;return}
- if(VPT.size===1&&vg.type!=='pinch'){const dx=e.clientX-vg.sx,dy=e.clientY-vg.sy;if(vg.type==='tap'&&Math.hypot(dx,dy)>8&&ZV.s>1)vg.type='pan';if(vg.type==='pan'){ZV.x=vg.x+dx;ZV.y=vg.y+dy;vApply()}}});
+ if(VPT.size===1&&vg.type!=='pinch'){const dx=e.clientX-vg.sx,dy=e.clientY-vg.sy;if(vg.type==='tap'&&Math.hypot(dx,dy)>8)vg.type=ZV.s>1?'pan':'swipe';if(vg.type==='pan'){ZV.x=vg.x+dx;ZV.y=vg.y+dy;vApply()}}});
 const vEnd=e=>{if(!VPT.has(e.pointerId))return;VPT.delete(e.pointerId);if(!vg)return;
+ if(vg.type==='swipe'&&VPT.size===0){const dx=e.clientX-vg.sx,dy=e.clientY-vg.sy;vg=null;if(e.type==='pointerup'&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))vStep(dx<0?1:-1);return}
  if(vg.type==='tap'&&e.type==='pointerup'&&VPT.size===0){const now=Date.now(),[px,py]=vRel(e.clientX,e.clientY);
   if(!vg.onImg){lastTap=0;closeViewerBtn()}
   else if(now-lastTap<320){lastTap=0;ZV.s>1?(ZV.s=1,vApply()):vZoom(2.5,px,py)}else lastTap=now}
@@ -518,6 +526,7 @@ window.addEventListener('popstate',()=>{if(HD>0)HD--;if(IGN>0){IGN--;return}
  if(st.site){st.site=null;st.side=null}else if(st.side)st.side=null;else if(st.map)st.map=null;else return;go()});
 V.querySelector('[data-vx]').addEventListener('pointerup',e=>{e.stopPropagation();closeViewerBtn()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&V.classList.contains('open'))closeViewerBtn();
+ if(V.classList.contains('open')&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))vStep(e.key==='ArrowRight'?1:-1);
  const ci=e.target.closest&&e.target.closest('[data-capin]');if(ci){if(e.key==='Enter'){e.preventDefault();ci.blur()}else if(e.key==='Escape'){ci.dataset.cancel='1';st.capEdit=null;lineupOnly()}}});
 document.addEventListener('focusout',e=>{const ci=e.target.closest&&e.target.closest('[data-capin]');if(ci&&!ci.dataset.cancel&&st.capEdit===ci.dataset.capin)saveCap(ci.dataset.capin,ci.value)});
 
