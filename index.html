@@ -504,15 +504,19 @@ async function fetchSnap(){if(!SNAP_ID)return false;try{const r=await fetch('/_b
 function applySnapObj(S){try{if(!S||!Array.isArray(S.lu))return false;
  const N=S.notes||{};for(const k in N)if(typeof N[k]==='string'&&!NOTES[k])NOTES[k]=N[k];
  for(const v of S.lu)if(v&&typeof v.id==='string'&&typeof v.name==='string')LU[v.id]=cleanLU(v);
- const I=S.img||{};for(const k in I)if(typeof I[k]==='string'&&/^[\w-]+$/.test(I[k]))setVal(k,'/_blob/'+I[k]);
+ const I=S.img||{};for(const k in I)if(typeof I[k]==='string'){if(/^[\w-]+$/.test(I[k]))setVal(k,'/_blob/'+I[k]);else if(/^img\/[\w.-]+$/.test(I[k]))setVal(k,I[k])}
  const R=S.rot||{};for(const k in R)if(typeof R[k]==='number'&&ROTU[k]==null)ROTU[k]=R[k];return true}catch(e){return false}}
-if(!Object.keys(LU).length&&applySnap()){SNAP_ON=true;RO=true;document.body.classList.add('ro');fetchSnap().then(ok=>{if(ok&&!CLOUD_OK)refresh()})}
 /* PWA: GitHub Pages kabi oddiy saytda o'rnatish va offline ishlash (claude.ai ichida o'chiq) */
 let instEvt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if(!st.map)screen()});
 window.addEventListener('appinstalled',()=>{instEvt=null;toast("Ilova o'rnatildi");if(!st.map)screen()});
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude\.ai$|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-screen();loadLocal().then(refresh);initCloud();
+/* GitHub Pages / APK: claude.ai'dan tashqarida egasining lineuplari data/lineups.json dan faqat ko'rish uchun ochiladi */
+const ONCLAUDE=/claude\.ai$|claudeusercontent/.test(location.hostname);
+if(!ONCLAUDE){SNAP_ON=true;RO=true;cloudState='ro';document.body.classList.add('ro');for(const k in LU)delete LU[k];screen();
+ fetch('data/lineups.json',{cache:'no-cache'}).then(r=>r.json()).then(S=>{applySnapObj(S);refresh()}).catch(()=>toast("Lineuplarni yuklab bo'lmadi"))}
+else{if(!Object.keys(LU).length&&applySnap()){SNAP_ON=true;RO=true;document.body.classList.add('ro');fetchSnap().then(ok=>{if(ok&&!CLOUD_OK)refresh()})}
+screen();loadLocal().then(refresh);initCloud();}
 }
 </script>
 </body>

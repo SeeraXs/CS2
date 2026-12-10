@@ -20,8 +20,9 @@ Shaxsiy CS2 granata (lineup) daftari. Telefon uchun moslangan bitta sahifali ilo
 
 `index.html` claude.ai artifakti sifatida ishlaganda ma'lumotlar artifakt bulutida saqlanadi. Egasi tahrirlay oladi,
 havola orqali ochgan boshqa odamlar faqat ko'radi (👀 Faqat ko'rish).
-Boshqa joydan (masalan GitHub Pages) ochilsa, ma'lumotlar o'sha brauzerning o'zida
-(localStorage va IndexedDB) saqlanadi.
+Boshqa joydan (masalan GitHub Pages yoki APK) ochilsa, egasining lineuplari `data/lineups.json`
+va `img/` papkasidan faqat ko'rish uchun ochiladi. Tahrirlash faqat claude.ai'da.
+Yangi lineuplar qo'shilganda bu fayllarni artifaktdan qayta eksport qilish kerak.
 
 ## PWA (telefonga o'rnatish)
 
@@ -39,3 +40,5 @@ O'rnatilgandan keyin ilova o'z oynasida ochiladi va internetsiz ham ishlaydi
 - `manifest.webmanifest` — ilova nomi, ranglari va ikonkalari
 - `sw.js` — offline ishlash uchun service worker
 - `icons/` — ilova ikonkalari
+- `data/lineups.json` — lineuplar (artifaktdan eksport)
+- `img/` — xarita va lineup rasmlari
