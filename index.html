@@ -36,7 +36,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="wrap">
 
 <style>
-.bar{display:flex;align-items:center;gap:10px;min-height:48px;margin-bottom:8px;flex-wrap:wrap}
+.bar{display:flex;align-items:center;gap:10px;min-height:48px;margin:0 calc(-1*max(4vw,14px)) 8px;padding:6px max(4vw,14px);flex-wrap:wrap;position:sticky;top:0;z-index:5;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+button,a,label,.chip,.shot{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:600px){.mapwrap svg{max-height:56vh}.btn{min-height:46px}.acts .btn{flex:1 1 auto;justify-content:center}.zoom button{width:48px;height:48px}}
+.addx .xcap,.shot .capin{font-size:16px!important}
 .back{width:44px;height:44px;flex:none;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:22px;line-height:1}
 .crumb{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
 .crumb span{background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:20px;color:var(--ink);font-weight:600}
@@ -401,10 +404,10 @@ const go=()=>{st.sel=null;st.edit=null;st.form=null;st.ask=null;VB.s=1;VB.cx=50;
 document.addEventListener('click',e=>{
  const T=e.target,c=s=>T.closest(s);let x;
  if(c('#mapwrap'))return; /* xarita bosishlari pointer hodisalarida */
- if(c('[data-back]')){if(st.site)st.site=null;else if(st.side)st.side=null;else st.map=null;return go()}
- if(x=c('[data-map]')){st.map=x.dataset.map;return go()}
- if(x=c('[data-side]')){st.side=x.dataset.side;return go()}
- if(x=c('[data-site]')){st.site=x.dataset.site;return go()}
+ if(c('[data-back]')){if(HD>0){history.back();return}if(st.site)st.site=null;else if(st.side)st.side=null;else st.map=null;return go()}
+ if(x=c('[data-map]')){st.map=x.dataset.map;pushH();return go()}
+ if(x=c('[data-side]')){st.side=x.dataset.side;pushH();return go()}
+ if(x=c('[data-site]')){st.site=x.dataset.site;pushH();return go()}
  if(x=c('[data-type]')){st.type=x.dataset.type;st.sel=null;lsSet('cs2my_type',st.type);document.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===st.type));return lineupOnly()}
  if(x=c('[data-z]')){const z=x.dataset.z;if(z==='reset'){VB.s=1;VB.cx=50;VB.cy=50;redrawMap()}else zoomTo(VB.s*(z==='in'?1.5:1/1.5));return}
  if(c('[data-rot]')){const k=st.map+'-'+st.side;ROTU[k]=(curDeg()+90)%360;saveRot();VB.s=1;VB.cx=50;VB.cy=50;return screen()}
@@ -428,8 +431,8 @@ document.addEventListener('click',e=>{
  if(x=c('[data-capedit]')){st.capEdit=x.dataset.capedit;lineupOnly();const i=document.querySelector('[data-capin]');if(i){i.focus();i.select()}return}
  if(c('[data-capin]'))return;
  if(x=c('[data-del]')){const key=x.dataset.del,[lid,kk]=key.split('|');if(kk&&kk[0]==='x'&&LU[lid]){LU[lid].xs=JSON.stringify(xsOf(LU[lid]).filter(o=>o.k!==kk));persistLU(LU[lid])}delImg(key).then(lineupOnly);return}
- if(x=c('[data-view]')){$('viewer').querySelector('img').src=IMG[x.dataset.view];ZV.s=1;vApply();$('viewer').classList.add('open');return}
- if(c('[data-vx]')){vClose();return}
+ if(x=c('[data-view]')){$('viewer').querySelector('img').src=IMG[x.dataset.view];ZV.s=1;vApply();$('viewer').classList.add('open');V_PUSHED=true;pushH();return}
+ if(c('[data-vx]')){closeViewerBtn();return}
  if(x=c('[data-vz]')){vZoom(ZV.s*(x.dataset.vz==='in'?1.6:1/1.6),0,0);return}
  if(c('#viewer'))return;
  if(c('[data-radarx]')){delImg('radar|'+st.map).then(screen);return}
@@ -491,11 +494,21 @@ V.addEventListener('pointermove',e=>{if(!VPT.has(e.pointerId)||!vg)return;VPT.se
  if(VPT.size===1&&vg.type!=='pinch'){const dx=e.clientX-vg.sx,dy=e.clientY-vg.sy;if(vg.type==='tap'&&Math.hypot(dx,dy)>8&&ZV.s>1)vg.type='pan';if(vg.type==='pan'){ZV.x=vg.x+dx;ZV.y=vg.y+dy;vApply()}}});
 const vEnd=e=>{if(!VPT.has(e.pointerId))return;VPT.delete(e.pointerId);if(!vg)return;
  if(vg.type==='tap'&&e.type==='pointerup'&&VPT.size===0){const now=Date.now(),[px,py]=vRel(e.clientX,e.clientY);
-  if(now-lastTap<320){lastTap=0;ZV.s>1?(ZV.s=1,vApply()):vZoom(2.5,px,py)}else{lastTap=now;if(!vg.onImg&&ZV.s===1)setTimeout(()=>{if(lastTap===now)vClose()},330)}}
+  if(now-lastTap<320){lastTap=0;ZV.s>1?(ZV.s=1,vApply()):vZoom(2.5,px,py)}else{lastTap=now;if(!vg.onImg&&ZV.s===1)setTimeout(()=>{if(lastTap===now)closeViewerBtn()},330)}}
  if(VPT.size===0)vg=null;else if(vg.type==='pinch')vg={type:'pinched'}};
 V.addEventListener('pointerup',vEnd);V.addEventListener('pointercancel',vEnd);
 V.addEventListener('wheel',e=>{e.preventDefault();const[px,py]=vRel(e.clientX,e.clientY);vZoom(ZV.s*(e.deltaY<0?1.25:1/1.25),px,py)},{passive:false});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&V.classList.contains('open'))vClose();
+/* telefon: Android "orqaga" tugmasi */
+let HD=0,V_PUSHED=false,IGN=0;
+function pushH(){try{history.pushState({cs2:1},'');HD++}catch(e){}}
+function closeViewerBtn(){vClose();if(V_PUSHED){V_PUSHED=false;if(HD>0){IGN++;history.back()}}}
+window.addEventListener('popstate',()=>{if(HD>0)HD--;if(IGN>0){IGN--;return}
+ if(V.classList.contains('open')){V_PUSHED=false;vClose();return}
+ if(st.capEdit){st.capEdit=null;return lineupOnly()}
+ if(st.form){st.form=null;return screen()}
+ if(st.edit){st.edit=null;return lineupOnly()}
+ if(st.site)st.site=null;else if(st.side)st.side=null;else if(st.map)st.map=null;else return;go()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&V.classList.contains('open'))closeViewerBtn();
  const ci=e.target.closest&&e.target.closest('[data-capin]');if(ci){if(e.key==='Enter'){e.preventDefault();ci.blur()}else if(e.key==='Escape'){ci.dataset.cancel='1';st.capEdit=null;lineupOnly()}}});
 document.addEventListener('focusout',e=>{const ci=e.target.closest&&e.target.closest('[data-capin]');if(ci&&!ci.dataset.cancel&&st.capEdit===ci.dataset.capin)saveCap(ci.dataset.capin,ci.value)});
 
