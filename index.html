@@ -40,6 +40,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 button,a,label,.chip,.shot{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media(max-width:600px){.mapwrap svg{max-height:56vh}.btn{min-height:46px}.acts .btn{flex:1 1 auto;justify-content:center}.zoom button{width:48px;height:48px}}
 .addx .xcap,.shot .capin{font-size:16px!important}
+.sitesw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sitesw button{min-height:54px;border-radius:12px;border:2px solid var(--line);background:var(--card);font:800 24px "Saira Condensed",sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px}
+.sitesw button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1a0d04}
+.sitesw small{font:600 13px Saira,sans-serif;opacity:.75}
+.vbar{top:max(12px,env(safe-area-inset-top))!important}.vbar button{width:56px!important;height:56px!important}
 .back{width:44px;height:44px;flex:none;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:22px;line-height:1}
 .crumb{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
 .crumb span{background:var(--card);border:1px solid var(--line);padding:2px 10px;border-radius:20px;color:var(--ink);font-weight:600}
@@ -259,12 +264,13 @@ function screen(){
  }else{
   const items=cur(),nk=st.map+'-'+st.side+'-'+st.site;
   h=`<h1 class="h" style="margin-bottom:10px">${st.side} → ${st.site==='Mid'?'Mid':st.site+' sayt'}</h1>
-  <div class="chips">${[{id:'all',n:'Hammasi'},...TYPES].map(t=>`<button class="chip" data-type="${t.id}" aria-pressed="${st.type===t.id}">${t.n}</button>`).join('')}</div>
   <div id="editbar">${editBar()}</div>
   <div class="mapbox ${st.edit?'editing':''}"><div class="mapwrap" id="mapwrap">${mapSvg({site:st.site,items})}</div>
    <div class="zoom"><button data-z="in" aria-label="Kattalashtirish">+</button><button data-z="out" aria-label="Kichiklashtirish">−</button><button data-z="reset" aria-label="Asl o'lcham" style="font-size:17px">⟲</button></div>
    <span class="zlvl" id="zlvl">${VB.s.toFixed(1)}×</span>
    <div class="legend"><span><i style="background:var(--ink)"></i>Turish</span><span><i style="background:var(--smk)"></i>Smoke</span><span><i style="background:var(--mol)"></i>Molotov</span><span><i style="background:var(--fl)"></i>Flash</span><span><i style="background:var(--he)"></i>HE</span></div></div>
+  <div class="sitesw">${['A','B','Mid'].map(s=>`<button data-sitesw="${s}" aria-pressed="${st.site===s}">${s}<small>${countOf(st.map,st.side,s)}</small></button>`).join('')}</div>
+  <div class="chips">${[{id:'all',n:'Hammasi'},...TYPES].map(t=>`<button class="chip" data-type="${t.id}" aria-pressed="${st.type===t.id}">${t.n}</button>`).join('')}</div>
   <div class="tools"><label class="btn">🗺 ${RADAR[st.map]?'Xarita rasmini almashtirish':'Xarita rasmini qo\'yish'}<input type="file" accept="image/*" data-radar></label>${RADAR[st.map]?'<button class="btn" data-radarx>Rasmni olib tashlash</button>':''}<button class="btn" data-rot>↻ Burish (${curDeg()}°)</button></div>
   <p class="note">Ikki barmoq bilan kattalashtiring, bitta barmoq bilan suring. “Burish” bilan o'z spawningizni pastga tushiring.</p>
   ${st.form?formHtml():`<button class="btn addb" data-add>+ Yangi lineup qo'shish</button>`}
@@ -404,9 +410,10 @@ const go=()=>{st.sel=null;st.edit=null;st.form=null;st.ask=null;VB.s=1;VB.cx=50;
 document.addEventListener('click',e=>{
  const T=e.target,c=s=>T.closest(s);let x;
  if(c('#mapwrap'))return; /* xarita bosishlari pointer hodisalarida */
- if(c('[data-back]')){if(HD>0){history.back();return}if(st.site)st.site=null;else if(st.side)st.side=null;else st.map=null;return go()}
+ if(c('[data-back]')){if(HD>0){history.back();return}if(st.site){st.site=null;st.side=null}else if(st.side)st.side=null;else st.map=null;return go()}
  if(x=c('[data-map]')){st.map=x.dataset.map;pushH();return go()}
- if(x=c('[data-side]')){st.side=x.dataset.side;pushH();return go()}
+ if(x=c('[data-side]')){st.side=x.dataset.side;const ls=lsGet('cs2my_site','A');st.site=['A','B','Mid'].includes(ls)?ls:'A';pushH();return go()}
+ if(x=c('[data-sitesw]')){st.site=x.dataset.sitesw;lsSet('cs2my_site',st.site);st.sel=null;st.edit=null;st.form=null;st.ask=null;st.capEdit=null;return screen()}
  if(x=c('[data-site]')){st.site=x.dataset.site;pushH();return go()}
  if(x=c('[data-type]')){st.type=x.dataset.type;st.sel=null;lsSet('cs2my_type',st.type);document.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===st.type));return lineupOnly()}
  if(x=c('[data-z]')){const z=x.dataset.z;if(z==='reset'){VB.s=1;VB.cx=50;VB.cy=50;redrawMap()}else zoomTo(VB.s*(z==='in'?1.5:1/1.5));return}
@@ -494,7 +501,8 @@ V.addEventListener('pointermove',e=>{if(!VPT.has(e.pointerId)||!vg)return;VPT.se
  if(VPT.size===1&&vg.type!=='pinch'){const dx=e.clientX-vg.sx,dy=e.clientY-vg.sy;if(vg.type==='tap'&&Math.hypot(dx,dy)>8&&ZV.s>1)vg.type='pan';if(vg.type==='pan'){ZV.x=vg.x+dx;ZV.y=vg.y+dy;vApply()}}});
 const vEnd=e=>{if(!VPT.has(e.pointerId))return;VPT.delete(e.pointerId);if(!vg)return;
  if(vg.type==='tap'&&e.type==='pointerup'&&VPT.size===0){const now=Date.now(),[px,py]=vRel(e.clientX,e.clientY);
-  if(now-lastTap<320){lastTap=0;ZV.s>1?(ZV.s=1,vApply()):vZoom(2.5,px,py)}else{lastTap=now;if(!vg.onImg&&ZV.s===1)setTimeout(()=>{if(lastTap===now)closeViewerBtn()},330)}}
+  if(!vg.onImg){lastTap=0;closeViewerBtn()}
+  else if(now-lastTap<320){lastTap=0;ZV.s>1?(ZV.s=1,vApply()):vZoom(2.5,px,py)}else lastTap=now}
  if(VPT.size===0)vg=null;else if(vg.type==='pinch')vg={type:'pinched'}};
 V.addEventListener('pointerup',vEnd);V.addEventListener('pointercancel',vEnd);
 V.addEventListener('wheel',e=>{e.preventDefault();const[px,py]=vRel(e.clientX,e.clientY);vZoom(ZV.s*(e.deltaY<0?1.25:1/1.25),px,py)},{passive:false});
@@ -507,7 +515,8 @@ window.addEventListener('popstate',()=>{if(HD>0)HD--;if(IGN>0){IGN--;return}
  if(st.capEdit){st.capEdit=null;return lineupOnly()}
  if(st.form){st.form=null;return screen()}
  if(st.edit){st.edit=null;return lineupOnly()}
- if(st.site)st.site=null;else if(st.side)st.side=null;else if(st.map)st.map=null;else return;go()});
+ if(st.site){st.site=null;st.side=null}else if(st.side)st.side=null;else if(st.map)st.map=null;else return;go()});
+V.querySelector('[data-vx]').addEventListener('pointerup',e=>{e.stopPropagation();closeViewerBtn()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&V.classList.contains('open'))closeViewerBtn();
  const ci=e.target.closest&&e.target.closest('[data-capin]');if(ci){if(e.key==='Enter'){e.preventDefault();ci.blur()}else if(e.key==='Escape'){ci.dataset.cancel='1';st.capEdit=null;lineupOnly()}}});
 document.addEventListener('focusout',e=>{const ci=e.target.closest&&e.target.closest('[data-capin]');if(ci&&!ci.dataset.cancel&&st.capEdit===ci.dataset.capin)saveCap(ci.dataset.capin,ci.value)});
